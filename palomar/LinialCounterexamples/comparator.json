@@ -1,0 +1,23 @@
+{
+  "challenge_module": "LinialCounterexamples.Challenge",
+  "solution_module": "LinialCounterexamples.Solution",
+  "theorem_names": [
+    "LinialCounterexamplesChallenge.theorem1",
+    "LinialCounterexamplesChallenge.theorem1_part1",
+    "LinialCounterexamplesChallenge.theorem1_part2",
+    "LinialCounterexamplesChallenge.theorem1_part3",
+    "LinialCounterexamplesChallenge.linial_conjecture_fails",
+    "LinialCounterexamplesChallenge.connectedDomNumber_completeGraph",
+    "LinialCounterexamplesChallenge.maxLeaves_completeGraph",
+    "LinialCounterexamplesChallenge.connectedDomNumber_cycleGraph",
+    "LinialCounterexamplesChallenge.maxLeaves_cycleGraph",
+    "LinialCounterexamplesChallenge.linialMaxLeaf_four_three",
+    "LinialCounterexamplesChallenge.w0_twelve",
+    "LinialCounterexamplesChallenge.wReg_nineteen",
+    "LinialCounterexamplesChallenge.maxLeaves_eq_sub_connectedDomNumber",
+    "LinialCounterexamplesChallenge.linialConjectureFor_iff_connectedDomNumber"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
