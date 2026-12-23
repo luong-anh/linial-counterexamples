@@ -46,7 +46,7 @@ def missedSetBlock {p δ w : ℕ} (hp : 1 ≤ p) (hδp : p < δ) (hw : 2 ≤ w)
       symm := ⟨by
         rintro (p₁ | s₁ | w₁) (p₂ | s₂ | w₂) h <;>
           simp only [missedSetAdj] at h ⊢ <;>
-          first | exact h.symm | exact h | trivial | exact False.elim h⟩
+          first | exact h.symm | exact h⟩
       loopless := ⟨by
         rintro (p₁ | s₁ | w₁) h <;> simp only [missedSetAdj] at h
         · exact h rfl
