@@ -1,0 +1,404 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,microtype}
+\usepackage[colorlinks=false,pdfborder={0 0 0.75}]{hyperref}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\usepackage[font=small]{caption}
+\usetikzlibrary{positioning,fit}
+\setlist{nosep,leftmargin=2em}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+% Keep display and float spacing consistent with the compact article layout.
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{0pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\gc}{\gamma_c}
+\newcommand{\Lmax}{L_{\max}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dint}{d_{\mathrm{int}}}
+\newcommand{\wreg}{w_{\mathrm{reg}}}
+\newcommand{\mask}{\operatorname{mask}}
+\newcommand{\ds}{\displaystyle}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{pdftitle={Explicit Counterexamples to Linial's Conjecture for All Minimum Degrees at Least Nine},pdfsubject={Extremal graph theory; connected domination; spanning trees},pdfauthor={Anh Luong}}
+\title{Explicit Counterexamples to Linial's Conjecture\\ for All $\delta\geq 9$}
+\author{Anh Luong}
+\date{December 22, 2026}
+\begin{document}
+\begin{center}
+{\LARGE Explicit Counterexamples to Linial's Conjecture\\[3pt] for All $\delta\geq9$}\par
+\vspace{12pt}
+{\large Anh Luong}\par
+\vspace{6pt}
+{\normalsize December 22, 2026}\par
+\end{center}
+\vspace{8pt}
+\begin{abstract}
+For integers $n>\delta\geq3$, let $l(n,\delta)$ be the largest integer $m$ such that every connected $n$-vertex simple graph of minimum degree at least $\delta$ has a spanning tree with at least $m$ leaves. Linial conjectured that $l(n,\delta)\geq (\delta-2)n/(\delta+1)+c_\delta$ for a constant $c_\delta$ depending only on $\delta$. The conjecture holds for $3\leq\delta\leq5$ and fails for sufficiently large $\delta$.
+We give elementary, deterministic counterexamples for every integer $\delta\geq9$. For each such $\delta$, our graphs $G$ of minimum degree $\delta$ consist of arbitrarily many blocks: $L$ blocks of $m_\delta$ vertices give $n=Lm_\delta$. Their connected domination number $\gamma_c(G)$, the minimum size of a connected vertex set adjacent to every vertex outside it, equals $b_\delta L-2$ for positive integers $b_\delta,m_\delta$ with $b_\delta/m_\delta>3/(\delta+1)$. We obtain regular counterexamples except at $\delta=11$, leaving only $\delta\in\{6,7,8\}$ potentially unresolved.
+\end{abstract}
+\noindent\textbf{Keywords:} spanning trees with many leaves, Linial's conjecture, connected domination, minimum degree.\par
+\noindent\textbf{MSC 2020:} 05C05, 05C35, 05C69.
+
+\section{Introduction}
+For a connected finite simple graph $G$ on $n\geq3$ vertices, let $\Lmax(G)$ denote the maximum number of leaves among all spanning trees of $G$. Then
+\[
+\Lmax(G)=n-\gc(G),
+\]
+where $\gc(G)$ is the \emph{connected domination number}: the minimum size of a set $C\subseteq V(G)$ whose induced subgraph $G[C]$ is connected and whose closed neighborhood $N_G[C]$ (the union of $C$ and its neighbors) equals $V(G)$. Indeed, the non-leaves of any spanning tree form a connected dominating set; conversely, a spanning tree of a connected dominating set can be extended by attaching each remaining vertex as a leaf.
+
+Equivalently, $l(n,\delta)$ is the minimum of $\Lmax(G)$ over the graphs in its definition. Linial (1987, private communication; see \cite[p.~99]{kw}) conjectured that for each $\delta\geq3$ there is a constant $c_\delta$ such that, for all $n>\delta$,
+\[
+ l(n,\delta)\geq\frac{\delta-2}{\delta+1}n+c_\delta,
+ \qquad\text{equivalently}\qquad
+ \gc(G)\leq\frac{3}{\delta+1}n-c_\delta
+\]
+for every connected $n$-vertex simple graph $G$ of minimum degree at least $\delta$. Kleitman and West \cite{kw} proved the cases $\delta=3,4$ and gave necklaces of $K_{\delta+1}-e$ blocks showing that the proposed leading coefficient cannot be increased. Griggs and Wu \cite{gw} settled $\delta=5$. For $\delta=6$, Simarova \cite{sim} obtained $l(n,6)\geq 11n/21$; for $\delta\geq7$, Jahanbekam \cite{jah} established a recursive lower bound. On the negative side, asymptotic domination bounds for random regular graphs imply failure for sufficiently large $\delta$ (see \cite{alon,aw,cwy}). To the best of our knowledge, no comparably small explicit upper bound on the first failure degree has previously been established.
+
+\begin{theorem}\label{thm:main}
+For every integer $\delta\geq9$, there exist positive integers $b,m$ with $b/m>3/(\delta+1)$ and connected simple graphs $G$ of minimum degree exactly $\delta$, formed from $L$ blocks of $m$ vertices each, with $n=Lm$ and
+\[
+ \gc(G)=bL-2,\qquad \Lmax(G)=\left(1-\frac{b}{m}\right)n+2.
+\]
+Specifically, the following parameters are attainable:
+\begin{enumerate}[(i)]
+\item For $\delta\in\{12,16\}$ or $\delta\geq18$, take $b=4$ and $m=\delta+w_0$, where $w_0=\lceil(3+\sqrt{4\delta+1})/2\rceil$. Regular graphs are attainable with $m=\delta+\wreg$, where $\wreg=w_0$ if $\delta(\delta+w_0)$ is even and $\wreg=w_0+1$ otherwise.
+\item For $\delta\in\{10,13,14,17\}$, take $b=5$ and $m=18,23,24,29$, respectively; the graphs are $\delta$-regular. For $\delta=15$, take $b=4$ and $m=21$, also with regular graphs.
+\item For $\delta=9$, take $b=7$ and $m=23$, with $9$-regular graphs; for $\delta=11$, take $b=8$ and $m=31$.
+\end{enumerate}
+The families exist for every integer $L\geq2$, except that the families for $\delta=9,13,15,17$ require even $L$. Thus regular counterexamples are obtained for every $\delta\geq9$ except $11$. In particular, Linial's conjecture fails for all $\delta\geq9$.
+\end{theorem}
+If $\delta^*$ is the smallest degree for which the conjecture fails, Theorem~\ref{thm:main} and the known affirmative cases give $6\leq\delta^*\leq9$.
+Indeed, for a fixed $\delta$ and the parameters in the theorem, the conjecture would require
+\[
+ c_\delta\leq 2-\left(\frac{b}{m}-\frac{3}{\delta+1}\right)n.
+\]
+The right-hand side tends to $-\infty$ along the constructed family, so no fixed $c_\delta$ can satisfy this inequality. For example, at $\delta=9$ we have $n=23L$ and $\Lmax(G)=16L+2$, so the limiting maximum-leaf proportion is $16/23<7/10$, as required.
+
+The idea of the proof is to repeat a small block in which connected domination is costly. The blocks are linked only through designated portal vertices. Every connected dominating set must pay both for connecting the blocks and for dominating the vertices within each block. Lemma~\ref{lem:wiring} makes this decomposition exact. We then choose missing edges to force the local cost while maintaining the required minimum degree. This gives two construction families (Sections~\ref{sec:clique} and~\ref{sec:covering}); degrees $9$ and $11$ are handled by single-root attachment gadgets in Section~\ref{sec:gadget}.
+
+\section{Structural lemmas}
+Throughout, all graphs are finite, undirected, and simple unless explicitly called multigraphs. For a vertex $v$ of a graph $G$, we write $N_G(v)$ for its open neighborhood and $N_G[v]=N_G[\{v\}]$ for its closed neighborhood. For a connected graph $H$ and $a\in V(H)$, write $\gc(H;a)$ for the minimum size of a connected dominating set containing $a$; we refer to $a$ as the \emph{root}.
+
+In the construction below, the portal set $P$ is the only part of a block that can connect to other blocks. Its vertices are adjacent to every vertex of the intermediate set $S$, but to none of the vertices of $W$. Thus the vertices of $W$ must be dominated from within the block. Figure~\ref{fig:wiring} illustrates the case of two portals and cycle wiring.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},
+  portal/.style={circle,draw,fill=black,inner sep=1.7pt},
+  group/.style={draw,rounded corners=2pt,minimum width=1.65cm,minimum height=.43cm,fill=black!4}]
+\foreach \i in {1,2,3}{
+  \begin{scope}[xshift={3.4*(\i-1)*1cm}]
+    \node[portal] (u\i) at (-.62,0) {};
+    \node[portal] (v\i) at (.62,0) {};
+    \node[above=1pt,font=\scriptsize] (p\i) at (0,0) {$P_\i$};
+    \node[group] (s\i) at (0,-.77) {$S_\i$};
+    \node[group] (w\i) at (0,-1.53) {$W_\i$};
+    \draw[thin] (u\i)--(v\i);
+    \draw[thin] (u\i)--(s\i.north west) (v\i)--(s\i.north east);
+    \draw[densely dashed] (s\i)--(w\i);
+    \node[draw,densely dotted,rounded corners=3pt,fit=(u\i)(v\i)(p\i)(s\i)(w\i),inner sep=6pt] (b\i) {};
+    \node[below=2pt of b\i] {$B_\i$};
+  \end{scope}
+}
+\draw[line width=1.5pt] (v1)--(u2) (v2)--(u3);
+\draw[line width=1.5pt] (v3.east) -- ++(.48,0) -- ++(0,.88) -| ([xshift=-.48cm]u1.west) -- (u1.west);
+\end{tikzpicture}
+\caption{Cycle wiring of three blocks ($p=2$, $L=3$). Black vertices form the portal sets $P_i$; thick lines are inter-block edges, while thin edges inside each $P_i$ join portals of the same block. Each portal is complete to its own $S_i$. The boxes represent vertex sets, not individual vertices. The dashed links indicate edges between $S_i$ and $W_i$; their precise pattern and the edges inside each set depend on the construction.}
+\label{fig:wiring}
+\end{figure}
+
+\begin{lemma}[Block wiring]\label{lem:wiring}
+Let $p\in\{2,3\}$ and let $B$ be a connected graph with vertex partition $P\sqcup S\sqcup W$, where $P$ is the portal set, $|P|=p$, $S,W\ne\varnothing$, and $P$ induces a clique, is complete to $S$, and has no edges to $W$. Fix $q\in P$ and put $B'=B-(P\setminus\{q\})$.
+Let $T$ be a connected $p$-regular loopless multigraph on $L\geq2$ vertices. Take disjoint copies $B_1,\ldots,B_L$ of $B$, assign the $p$ edges incident with vertex $i$ of $T$ bijectively to the portals in $P_i$, and join the corresponding portals for each edge of $T$. The resulting graph $G_T$ is connected and simple, every portal has degree $|S|+p$, and
+\[
+ \gc(G_T)=\bigl(\gc(B';q)+1\bigr)L-2.
+\]
+Moreover, $\gc(B';q)$ is independent of the edges induced by $S$.
+\end{lemma}
+\begin{proof}
+The inter-block edges are pairwise vertex-disjoint and join distinct blocks, so $G_T$ is simple, even if $T$ has parallel edges. Connectivity follows from that of $B$ and $T$, and the portal degree is $(p-1)+|S|+1$. The graph $B'$ is connected: any path through the deleted portals between vertices of $S$ can be rerouted through $q$.
+
+For a set $D=A\cup\{q\}$, with $A\subseteq S\cup W$, the root $q$ dominates $S$ and joins all vertices of $A\cap S$. Hence $D$ is a connected dominating set of $B'$ if and only if $A$ dominates $W$ and every component of $B[A]$ meets $S$. These conditions are independent of edges inside $S$: such edges neither dominate $W$ nor connect a component disjoint from $S$ to $S$.
+
+Let $C$ be a connected dominating set of $G_T$, and put $A_i=C\cap(S_i\cup W_i)$. Since $W_i$ has no neighbors outside $S_i\cup W_i$, $A_i$ dominates $W_i$ and is nonempty. The connected graph $G_T[C]$ therefore meets all $L$ blocks and uses at least $L-1$ inter-block edges, contributing at least $2L-2$ distinct portals. As $L\geq2$, every component of $B_i[A_i]$ must meet $S_i$; otherwise that component lies in $W_i$ and is disconnected from the rest of $C$. Thus $A_i\cup\{q_i\}$ is a connected dominating set of $B_i'$ containing $q_i$, and
+\[
+ |C|\geq 2L-2+\sum_{i=1}^L|A_i|\geq\bigl(\gc(B';q)+1\bigr)L-2.
+\]
+Conversely, let $A^*\cup\{q\}$ be a minimum rooted connected dominating set of $B'$. Select the $2L-2$ portal endpoints of a spanning tree of $T$, together with a copy of $A^*$ in each block. Each block contains a selected portal, which dominates $P_i\cup S_i$ and joins every component of $B_i[A_i^*]$ to the selected portals. The copies of $A^*$ dominate the $W_i$, and the spanning-tree edges connect the blocks. The resulting connected dominating set has the required size.
+\end{proof}
+For $p=2$, take a cycle $C_L$ (a two-edge dipole for $L=2$). For $p=3$ and even $L$, take the three-edge dipole for $L=2$, $K_4$ for $L=4$, or the prism $C_{L/2}\mathbin{\square}K_2$ for $L\geq6$.
+
+\begin{lemma}[Almost-regular realization]\label{lem:regular}
+Let $d_0,\ldots,d_{s-1}$ be integers in $[0,s-1]$ differing by at most one, with even sum $D$. There is a simple graph on $s\geq1$ vertices with this degree sequence.
+\end{lemma}
+\begin{proof}
+Since $0\leq D/2\leq\binom{s}{2}$, choose a simple graph with $D/2$ edges minimizing $\Phi=\sum_v\deg(v)^2$. If $\deg(u)\geq\deg(v)+2$, then some $x\in N(u)\setminus(N(v)\cup\{v\})$ exists: deleting the potential mutual edge from the two neighborhoods preserves their size difference. Replacing $ux$ by $vx$ changes $\Phi$ by $2(\deg(v)-\deg(u)+1)\leq-2$, a contradiction. Thus all degrees differ by at most one. Their sum determines their multiset, so relabeling realizes the prescribed sequence.
+\end{proof}
+
+\subsection{A common construction for the clique and covering families}
+We specify the edges on $W$ by an auxiliary graph $H$ of missing edges, and the edges from $W$ to $S$ by sets $M_j$ of nonneighbors of $x_j$ in $S$. This lets us control degrees and domination separately. To force at least two nonportal vertices in a rooted connected dominating set, it suffices that no single vertex of $S$ dominates $W$. To force at least three, we must also exclude pairs: condition (C1) below excludes pairs in $S$, and (C2) excludes connected pairs with one vertex in $S$ and one in $W$. A pair entirely in $W$ cannot connect to the root.
+
+\begin{proposition}[Missed-set blocks]\label{prop:missed}
+Fix $p\in\{2,3\}$, $\delta>p$, $w\geq2$, and set $s=\delta-p$ and $m=\delta+w$. Let $H$ be a simple graph on $W=\{x_0,\ldots,x_{w-1}\}$, and take missed sets $M_j\subsetneq S=\{0,\ldots,s-1\}$ with \emph{miss counts} $c(y):=|\{j:y\in M_j\}|$ such that
+\[
+ |M_j|=w-1-p-\deg_H(x_j),\qquad c(y)\leq w-1\quad(y\in S).
+\]
+Form a block $B$ as in Lemma~\ref{lem:wiring}, placing an arbitrary graph $G_S$ on $S$, the complement $\overline{H}$ on $W$, and joining each $x_j$ to $S\setminus M_j$. For any wiring multigraph $T$ as in that lemma, the following hold.
+\begin{enumerate}[(1)]
+\item With $G_S=K_s$, the graph $G_T$ has minimum degree $\delta$. If $\max_{y\in S}c(y)-\min_{y\in S}c(y)\leq1$, $\min_{y\in S}c(y)\geq w-s$, and $s(s-w)+\sum_j|M_j|$ is even, then $G_S$ can instead be chosen so that $G_T$ is $\delta$-regular.
+\item If $H$ is edgeless and $\bigcup_jM_j=S$, then $\gc(G_T)=4L-2$.
+\item If $H$ is disconnected and the following conditions hold, then $\gc(G_T)=5L-2$:
+\begin{enumerate}[(C1)]
+\item Every pair $a,b\in S$ (possibly equal) is contained in some $M_j$.
+\item For every $j$, $\bigcup_{x_t\in N_H[x_j]}M_t=S$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Every $x_j$ has a neighbor in $S$, so $B$ is connected. By Lemma~\ref{lem:wiring}, portals have degree $s+p=\delta$. Each $x_j$ has degree $(w-1-\deg_H(x_j))+(s-|M_j|)=\delta$, and each $y\in S$ has degree $p+w-c(y)+\deg_{G_S}(y)$. For $G_S=K_s$, this is $\delta+w-1-c(y)\geq\delta$ since $c(y)\leq w-1$. For regularity, the required internal degrees are $\dint(y)=s-w+c(y)$, which under (1) lie in $[0,s-1]$, differ by at most one, and have even sum $s(s-w)+\sum_j|M_j|$. Lemma~\ref{lem:regular} realizes them.
+
+Let $D=A\cup\{q\}$ be a rooted connected dominating set of $B'$, where $A\subseteq S\cup W$. By the proof of Lemma~\ref{lem:wiring}, $A$ dominates $W$ and $A\cap S\ne\varnothing$. In (2), a singleton $A=\{z\}\subseteq S$ misses some $x_j$. Conversely, choosing $z\in S\setminus M_0$ gives the rooted connected dominating set $\{q,z,x_0\}$, since $W$ is a clique. Hence $\gc(B';q)=3$.
+
+In (3), suppose $|A|\leq2$. If $A\subseteq S$, (C1) leaves some $x_j$ undominated. Otherwise $A=\{z,x_j\}$ with $z\in S$. Connectivity forces $z\notin M_j$, and (C2) then supplies $x_t\in N_H[x_j]$ with $z\in M_t$; since $z\notin M_j$, we have $t\ne j$, so $x_t$ is nonadjacent to $x_j$ in $\overline{H}$ and is therefore undominated. Conversely, choose $x_a,x_b$ in different components of $H$ and $z\in S\setminus M_a$. In $\overline{H}$, the vertices $x_a$ and $x_b$ are adjacent, and every vertex of $W$ lies outside the $H$-component of at least one of them, so $\{x_a,x_b\}$ dominates $W$. Thus $\{q,z,x_a,x_b\}$ is a rooted connected dominating set and $\gc(B';q)=4$. Both conclusions now follow from Lemma~\ref{lem:wiring}.
+\end{proof}
+
+\section{The clique-block family}\label{sec:clique}
+When $W$ is a clique, Proposition~\ref{prop:missed}(2) requires only that the missed sets cover $S$. With two portals, each missed set has size $w-3$, so covering $S$ requires $w(w-3)\geq s$. We choose the smallest possible $w$ to maximize the domination slope $4/(\delta+w)$; for regular graphs a parity adjustment may be necessary.
+
+With two portals, the following choices give regular counterexamples for $\delta\in\{12,16\}$ or $\delta\geq18$. Degree $15$ will be handled below using three portals, which avoids a parity adjustment. For $\delta\in\{12,16\}$ or $\delta\geq18$, set $p=2$, $s=\delta-2$, and let $H$ be edgeless. Put
+\[
+ w_0=\left\lceil\frac{3+\sqrt{4\delta+1}}2\right\rceil,\qquad
+ \wreg=\begin{cases}w_0,&\delta(\delta+w_0)\text{ even},\\w_0+1,&\text{otherwise}.\end{cases}
+\]
+Here $w_0$ is the least integer $w\geq4$ satisfying $w(w-3)\geq s$. For either $w=w_0$ or $w=\wreg$ we have $w\geq5$, $w(w-3)\geq s$, and
+\begin{equation}\label{eq:strict}
+ 3w<\delta+4\qquad\Longleftrightarrow\qquad\frac4{\delta+w}>\frac3{\delta+1}.
+\end{equation}
+Indeed, for $\delta=12$ we have $w_0=\wreg=5$; for $\delta\in\{16,18,19,20\}$ we have $w_0=6$ and $\wreg=6$ except at $\delta=19$, where $\wreg=7$. These satisfy \eqref{eq:strict}. For $\delta\geq21$, $w_0\geq7$ and minimality gives
+\[
+ \delta\geq(w_0-1)(w_0-4)+3=3w_0+(w_0-1)(w_0-7)\geq3w_0,
+\]
+so $3w\leq3(w_0+1)\leq\delta+3$.
+
+Fix either choice of $w$ and identify $S$ with $\Z_s$. By \eqref{eq:strict} and $w\geq5$, we have $s=\delta-2\geq3w-5>w>w-3$. Define
+\[
+ M_j=\{j(w-3)+t\pmod s:0\leq t<w-3\},\qquad 0\leq j<w.
+\]
+Since $w-3<s$, each cyclic interval contains exactly $w-3$ distinct residues, and they cover $S$ because their total length is $w(w-3)\geq s$. Each miss count $c(y)$ equals either $\lfloor w(w-3)/s\rfloor$ or $\lceil w(w-3)/s\rceil$, so the miss counts differ by at most one and satisfy $w-s<0<1\leq c(y)\leq w-3\leq w-1$ (using $s>w$). Also
+\[
+ s(s-w)+\sum_j|M_j|=(\delta-2)(\delta-2-w)+w(w-3)\equiv\delta(\delta+w)\pmod2.
+\]
+Apply Proposition~\ref{prop:missed}(1)--(2) with cycle wiring. For $w=w_0$ we obtain graphs of minimum degree $\delta$ on $L(\delta+w_0)$ vertices with $\gc=4L-2$; for $w=\wreg$ we obtain $\delta$-regular graphs on $L(\delta+\wreg)$ vertices with the same domination formula. When the two parameters coincide, the regular realization attains the minimum-degree bound. Inequality \eqref{eq:strict} proves Theorem~\ref{thm:main}(i).
+
+For $\delta=15$, take $p=3$, $s=12$, $w=6$, and let $H$ be edgeless. The missed sets now have size $w-1-p=2$. Taking
+\[
+ M_j=\{2j,2j+1\},\qquad 0\leq j<6,
+\]
+partitions $S$, so each miss count is $1$. The required internal degree is $s-w+1=7$, with even sum $12\cdot7=84$. All hypotheses of Proposition~\ref{prop:missed}(1)--(2) hold. With three-portal wiring we obtain $15$-regular graphs on $21L$ vertices, for even $L\geq2$, with $\gc=4L-2$. Since $4\cdot16>3\cdot21$, this gives the degree-$15$ case of Theorem~\ref{thm:main}(ii).
+
+\section{The covering family}\label{sec:covering}
+For the degrees in this section we use the stronger obstruction in Proposition~\ref{prop:missed}(3). A convenient way to achieve (C2) is to make the missing-edge graph $H$ a disjoint union of edges, assigning complementary missed sets to their endpoints. The problem of satisfying (C1) then becomes a condition on a family of subsets.
+\subsection{Balanced complement-free families: \texorpdfstring{$\delta=10,13,14,17$}{degrees 10, 13, 14, 17}}
+Fix $p\in\{2,3\}$, $k\geq4$, and set $\delta=4k-p-4$, $s=4k-2p-4$, $w=2k$, and $m=\delta+2k$. Let $H=kK_2$ with edges $x_{2t}x_{2t+1}$ for $t\in\Z_k$. Assign a subset $\sigma(y)\subseteq\Z_k$ to each $y\in S$ and put
+\[
+ M_{2t}=\{y:t\notin\sigma(y)\},\qquad M_{2t+1}=\{y:t\in\sigma(y)\}.
+\]
+Call the multiset $\{\sigma(y):y\in S\}$ \emph{balanced} if each $t$ occurs in exactly $s/2$ members, and \emph{complement-free} if no two members are complements in $\Z_k$.
+
+For a balanced, complement-free multiset, $|M_j|=s/2=2k-p-2=w-1-p-\deg_H(x_j)$ and $c(y)=k$. The internal degree $s-k$ is nonnegative and at most $s-1$, and its degree sum $s(s-k)$ is even. Thus Proposition~\ref{prop:missed}(1) applies. Complement-freeness gives (C1): any two members agree on membership of some $t$. The partition $M_{2t}\sqcup M_{2t+1}=S$ gives (C2), and $H$ is disconnected. Proposition~\ref{prop:missed}(3) yields $\gc(G_T)=5L-2$.
+
+The multisets in Table~\ref{tab:matching} are balanced by direct counting (each element occurs $4,5,6,7$ times, respectively) and complement-free for the reasons indicated. Translates are taken in the indicated cyclic group, and $\uplus$ denotes multiset union. This gives regular counterexamples in the four specified degrees; $L$ must be even for $p=3$.
+\begin{table}[!htbp]
+\centering\small
+\caption{Balanced complement-free multisets and their parameters.}\label{tab:matching}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}c c Y Y@{}}
+\toprule
+$\delta$ & $(p,k,s,m)$ & Multiset of subsets & Complement-free justification\\
+\midrule
+10 & $(2,4,8,18)$ & $\{A,A\cup\{3\}: A\in\{\varnothing,\{0,1\},\{0,2\},\{1,2\}\}\}$ & Even intersection size with $\{0,1,2\}$; complements have odd size there.\\[3pt]
+13 & $(3,5,10,23)$ & $\{\{0,1,2\}+i,\{0,2\}+i:i\in\Z_5\}$ & Complements of the triples are consecutive pairs; the listed pairs are not.\\[3pt]
+14 & $(2,5,12,24)$ & $\{\{0,1,2,3\}+i,\{0,1\}+i:i\in\Z_5\}\uplus\{\varnothing,\varnothing\}$ & All members have even size; their complements have odd size.\\[3pt]
+17 & $(3,6,14,29)$ & $\{\{0,1,2,3\}+i,\{i\}:i\in\Z_6\}\uplus\{\Z_6,\Z_6\}$ & Member sizes are $1,4,6$; complement sizes are $5,2,0$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The four slopes from this section satisfy
+\[
+ \frac5{18}>\frac3{11},\quad \frac5{23}>\frac3{14},\quad \frac5{24}>\frac3{15},\quad \frac5{29}>\frac3{18},
+\]
+proving Theorem~\ref{thm:main}(ii).
+
+\section{Single-root attachment gadgets}\label{sec:gadget}
+For degrees $9$ and $11$ we use a different block structure: the set $W$ connects to the rest of the block only through a root $a$. The following lemma allows us to treat both degrees using the same amplification argument.
+
+\begin{lemma}[Single-root attachment]\label{lem:attachment}
+Let $\delta\geq4$, $p\in\{2,3\}$ with $p<\delta$, and let $W$ be a connected graph on $w$ vertices with a root $a$ of degree $p$ and all other vertices of degree at least $\delta$. Put $t=\gc(W;a)$. Form a block by taking $P\cup S$ to induce $K_\delta$, with $|P|=p$, $|S|=\delta-p$, and joining $a$ to every vertex of $S$, with no other edges between $W$ and $P\cup S$. Wiring $L$ copies along $T$ as in Lemma~\ref{lem:wiring} gives a connected simple graph of minimum degree exactly $\delta$, with
+\[
+ n=L(\delta+w),\qquad \gc(G_T)=(t+3)L-2.
+\]
+If every nonroot vertex of $W$ has degree exactly $\delta$, the resulting graph is $\delta$-regular.
+\end{lemma}
+\begin{proof}
+Portals, vertices of $S$, and $a$ each have degree $\delta$ in $G_T$; all other gadget vertices retain their degrees. In $B'=B-(P\setminus\{q\})$, any connected dominating set $D$ containing $q$ must meet $V(W)\setminus\{a\}$: $w\geq\delta+1$ by the nonroot degrees, so $a$ alone cannot dominate $W$. Since $a$ is the sole attachment vertex, connectivity forces $a\in D$, $D\cap S\ne\varnothing$, and $D\cap V(W)$ to be connected. The latter set dominates $W$ because no vertex other than $a$ has neighbors outside $W$. Thus $|D|\geq 2+t$. Equality is attained by taking a minimum rooted connected dominating set of $W$, one vertex of $S$, and $q$. Lemma~\ref{lem:wiring} gives the formula.
+\end{proof}
+
+\subsection{The regular degree-9 gadget}
+Start with the complete graph on the $14$ vertices
+\[
+ V(W)=\{a,u\}\sqcup\{v_1,v_2,v_3\}\sqcup
+ \{t_{i,c}:1\leq i,c\leq3\}.
+\]
+For each $i\in\{1,2,3\}$, write $T_i=\{t_{i,1},t_{i,2},t_{i,3}\}$. Delete precisely the following edges:
+\begin{enumerate}[(1)]
+\item All edges incident to $a$ except $av_1,av_2,av_3$;
+\item $uv_c$ for $c=1,2,3$;
+\item $v_ct_{i,c}$ for $1\leq i,c\leq3$;
+\item All three edges within each triple $T_i$.
+\end{enumerate}
+The construction is symmetric under simultaneous permutations of the column index $c$ and the vertices $v_c$. Every $t_{i,c}$ is adjacent to the two vertices $v_d$ with $d\ne c$, and $u$ is adjacent to every $t_{i,c}$, so $W$ is connected. The root has degree $3$. Every nonroot vertex loses exactly four of its thirteen neighbors: $u$ loses $a$ and the three $v_c$; each $v_c$ loses $u$ and the three $t_{i,c}$; and each $t_{i,c}$ loses $a$, $v_c$, and the other two vertices of $T_i$. Thus all nonroot vertices have degree $9$.
+
+\begin{lemma}\label{lem:gadgetnine}
+The degree-$9$ gadget satisfies $\gc(W;a)=4$.
+\end{lemma}
+\begin{proof}
+Suppose a rooted connected dominating set has size at most three. Extend it by adjacent vertices to a set of size three. Since the only neighbors of $a$ are $v_1,v_2,v_3$, this set has the form $C=\{a,v_c,x\}$ for some $c$.
+If $x=v_d$ with $d\ne c$, then $u$ is undominated. Otherwise connectivity forces $x=t_{i,d}$ for some $i$ and $d\ne c$. But then $t_{i,c}$ is nonadjacent to all three vertices of $C$, and hence undominated. This proves the lower bound.
+
+Conversely, $\{a,v_1,v_2,t_{1,3}\}$ is connected and dominating: $a,v_1,v_2$ dominate all vertices except $u$, which is adjacent to $t_{1,3}$. Thus $\gc(W;a)=4$.
+\end{proof}
+
+Apply Lemma~\ref{lem:attachment} with $\delta=9$, $p=3$, $w=14$, and $t=4$. With three-portal wiring, for every even $L\geq2$ the resulting graphs are $9$-regular, have $n=23L$, and satisfy $\gc(G_T)=7L-2$. Since $7/23>3/10$, this proves the degree-$9$ case of Theorem~\ref{thm:main}(iii).
+
+\subsection{The degree-11 gadget}
+For $\delta=11$ we attach a gadget $W$ through a single vertex $a$, of degree two in $W$. The aim is to make every rooted connected dominating set of $W$ require at least five vertices, while keeping all other degrees at least $11$.
+
+Define a graph $W$ on $20$ vertices partitioned into five cliques
+\[
+ \{a,y_1,y_2\}\sqcup R\sqcup A_1\sqcup A_2\sqcup U_0,
+\]
+where $R=\{r_0,\ldots,r_4\}$, $A_1=\{p_0,\ldots,p_3\}$, $A_2=\{q_0,\ldots,q_3\}$ and $U_0=\{z_0,\ldots,z_3\}$. Specify the remaining edges as follows.
+\begin{enumerate}[(1)]
+\item The vertex $a$ has no further neighbors. The vertex $y_1$ is complete to $R\cup A_1$, and $y_2$ to $R\cup A_2$.
+\item Assign nonempty index sets $I(v)\subseteq\{0,1,2,3\}$ to $v\in R\cup A_1\cup A_2$ by
+\[
+\begin{gathered}
+ I(r_0)=I(r_1)=\{0,1,2,3\},\quad I(r_2)=\{0\},\quad I(r_3)=\{3\},\\
+ I(r_4)=\{1,2\},\qquad I(p_i)=I(q_i)=\{i\}.
+\end{gathered}
+\]
+\item Join $u,v$ in distinct cliques among $R,A_1,A_2$ exactly when $I(u)\cap I(v)\ne\varnothing$; join $v\in R\cup A_1\cup A_2$ to $z_i$ exactly when $i\notin I(v)$. There are no other edges.
+\end{enumerate}
+Figure~\ref{fig:gadget} depicts the fixed joins of the gadget and the complementary adjacency used in the proof.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+  v/.style={circle,draw,fill=white,inner sep=2pt,minimum size=.46cm},
+  cl/.style={draw,rounded corners=2pt,minimum width=1.15cm,minimum height=.55cm,fill=black!4,align=center}]
+\node[v] (a) at (0,1.55) {$a$};
+\node[v] (y1) at (-.82,.74) {$y_1$};
+\node[v] (y2) at (.82,.74) {$y_2$};
+\draw[thin] (a)--(y1)--(y2)--(a);
+\node[cl] (a1) at (-1.9,-.32) {$A_1$ ($K_4$)};
+\node[cl] (r) at (0,-.32) {$R$ ($K_5$)};
+\node[cl] (a2) at (1.9,-.32) {$A_2$ ($K_4$)};
+\node[cl] (u) at (0,-1.37) {$U_0$ ($K_4$)};
+\draw[thick] (y1)--(a1) (y1)--(r.north west) (y2)--(r.north east) (y2)--(a2);
+\node at (0,-2.18) {(a) Fixed joins};
+\begin{scope}[xshift=5.5cm]
+\node[v] (x) at (0,1.1) {$v$};
+\node[v] (q) at (-1.05,-.25) {$q_i$};
+\node[v] (z) at (1.05,-.25) {$z_i$};
+\draw[densely dashed] (x)--(q) node[midway,left=1pt,font=\scriptsize] {$i\in I(v)$};
+\draw[densely dashed] (x)--(z) node[midway,right=1pt,font=\scriptsize] {$i\notin I(v)$};
+\node[font=\small] at (0,-1.15) {$v\in R\cup A_1$};
+\node at (0,-2.18) {(b) Complementary adjacency};
+\end{scope}
+\end{tikzpicture}
+\caption{The degree-11 gadget. In (a), each box represents a clique; thin lines denote individual edges inside $\{a,y_1,y_2\}$, and thick lines from a vertex to a box denote adjacency to every vertex of that clique. The index-dependent edges between $R,A_1,A_2,U_0$ are omitted in (a) and are specified by rule (3). Panel (b) shows the obstruction used when only $y_1$ is selected: for each $v\in R\cup A_1$, the dashed lines denote conditional edges of which exactly one is present, and $q_i$ and $z_i$ are nonadjacent.}
+\label{fig:gadget}
+\end{figure}
+
+Each index occurs in exactly three of the five sets $I(r)$, and is absent from the other two. Thus $W$ is connected, $\deg_W(a)=2$, and summing the contributions across the five cliques gives
+\begin{align*}
+ \deg_W(y_t)&=2+5+4=11,\qquad
+ \deg_W(p_i)=\deg_W(q_i)=1+3+3+1+3=11,\\
+ \deg_W(z_i)&=3+2+3+3=11,\qquad
+ \deg_W(r)=2+4+2|I(r)|+(4-|I(r)|)=10+|I(r)|\geq11
+\end{align*}
+for $t\in\{1,2\}$, $i\in\{0,1,2,3\}$, and $r\in R$.
+
+The obstruction comes from pairs $q_i,z_i$: each vertex of $R\cup A_1$ is adjacent to exactly one of the pair. The available index sets are chosen so that two such vertices cannot dominate all four pairs.
+
+\begin{lemma}\label{lem:gadget}
+$\gc(W;a)=5$.
+\end{lemma}
+\begin{proof}
+The set $C^*=\{a,y_1,y_2,r_2,r_3\}$ is connected and dominating: $y_1,y_2$ dominate all cliques except $U_0$, and $I(r_2)\cap I(r_3)=\varnothing$ ensures that $r_2,r_3$ dominate $U_0$.
+
+Suppose instead that a rooted connected dominating set has size at most four. Extending it by adjacent vertices gives one of size four, say $C$. Since $N_W(a)=\{y_1,y_2\}$, at least one of $y_1,y_2$ lies in $C$.
+
+If both do, write $C=\{a,y_1,y_2,x\}$. Connectivity forces $x\in R\cup A_1\cup A_2$, and any $i\in I(x)$ gives an undominated $z_i$.
+
+Otherwise, by symmetry take $C=\{a,y_1,x_1,x_2\}$ with $y_2\notin C$. Connectivity forces at least one of $x_1,x_2$, say $x_1$, to lie in $R\cup A_1$. The set $A_2\cup U_0$ is undominated by $\{a,y_1\}$. For all $v\in R\cup A_1$,
+\[
+ vq_i\in E(W)\quad\Longleftrightarrow\quad i\in I(v)\quad\Longleftrightarrow\quad vz_i\notin E(W).
+\]
+If $x_2\in R\cup A_1$, domination of $A_2\cup U_0$ forces $I(x_2)=\{0,1,2,3\}\setminus I(x_1)$, impossible because the available sets $\{\{0,1,2,3\},\{0\},\{1\},\{2\},\{3\},\{1,2\}\}$ are complement-free. Otherwise $x_2$ is one of $q_i,z_i$ for some $i$. These two vertices are nonadjacent. Connectivity requires $x_1$ adjacent to $x_2$, and domination requires $x_1$ adjacent to the other vertex, contradicting the displayed equivalence. Hence no such $C$ exists.
+\end{proof}
+
+Apply Lemma~\ref{lem:attachment} with $\delta=11$, $p=2$, $w=20$, and $t=5$. With cycle wiring, the resulting graphs have $n=31L$ and $\gc(G_T)=8L-2$. Since $8/31>3/12$, this proves the degree-$11$ case of Theorem~\ref{thm:main}(iii).
+
+\section{Concluding remarks}
+Table~\ref{tab:bounds} compares the asymptotic maximum-leaf coefficients of our constructions with Jahanbekam's lower bounds \cite{jah} and Linial's conjectured coefficient. The lower bounds hold for every admissible graph, whereas the upper bounds follow along the constructed infinite families. For larger degrees the clique-block family gives the connected domination slope $4/(\delta+w_0)$, or $4/(\delta+\wreg)$ for regular graphs. Stronger regular-graph upper coefficients $21/26$ and $23/28$ for degrees $15$ and $17$, respectively, are retained in a separate supplement; the main proof does not rely on those finite certificates.
+\begin{table}[!ht]
+\centering\small
+\caption{Asymptotic coefficients as $L\to\infty$. The last three numeric columns concern maximum leaves. The lower-bound coefficients are quoted to four decimal places from \cite{jah}; the upper bounds and Linial coefficients are exact.}\label{tab:bounds}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}r l r c c c c l@{}}
+\toprule
+$\delta$ & Family & $m$ & $\lim\gc(G_T)/n$ & \shortstack{Jahanbekam\\lower bound} & \shortstack{Our upper\\bound} & \shortstack{Linial\\$(\delta-2)/(\delta+1)$} & Regular?\\
+\midrule
+9 & Attachment & 23 & $7/23$ & 0.6151 & $16/23$ & $7/10$ & Yes (even $L$)\\
+10 & Covering & 18 & $5/18$ & 0.6413 & $13/18$ & $8/11$ & Yes\\
+11 & Attachment & 31 & $8/31$ & 0.6644 & $23/31$ & $9/12$ & No\\
+12 & Clique & 17 & $4/17$ & 0.6833 & $13/17$ & $10/13$ & Yes\\
+13 & Covering & 23 & $5/23$ & 0.7003 & $18/23$ & $11/14$ & Yes (even $L$)\\
+14 & Covering & 24 & $5/24$ & 0.7158 & $19/24$ & $12/15$ & Yes\\
+15 & Clique & 21 & $4/21$ & 0.7289 & $17/21$ & $13/16$ & Yes (even $L$)\\
+16 & Clique & 22 & $4/22$ & 0.7410 & $18/22$ & $14/17$ & Yes\\
+17 & Covering & 29 & $5/29$ & 0.7522 & $24/29$ & $15/18$ & Yes (even $L$)\\
+18 & Clique & 24 & $4/24$ & 0.7620 & $20/24$ & $16/19$ & Yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{remark}
+For the remaining degrees $6,7,8$, consider a connected rooted gadget $(W,a)$ of order $w$ with $\deg_W(a)=2$ and all other degrees at least $\delta$. When attached to a $K_\delta$ necklace as in Section~\ref{sec:gadget}, its slope exceeds Linial's target precisely when $\gc(W;a)>(3w-3)/(\delta+1)$. The existence of $11$-regular counterexamples is also left unresolved.
+\end{remark}
+
+\paragraph{AI disclosure.} The constructions, informal proofs, and manuscript drafts were generated primarily by AI under the direction of Anh Luong in December 2026. This previously unpublished work was formalized in Lean 4 by AI agents on December 22, 2026. Independent human mathematical review and further literature verification remain pending.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{alon} N. Alon, Transversal numbers of uniform hypergraphs, \emph{Graphs Combin.} \textbf{6} (1990), 1--4.
+\bibitem{aw} N. Alon and N. Wormald, High degree graphs contain large-star factors, \emph{Bolyai Soc. Math. Stud.} \textbf{20} (2010), 9--21.
+\bibitem{cwy} Y. Caro, D. B. West, and R. Yuster, Connected domination and spanning trees with many leaves, \emph{SIAM J. Discrete Math.} \textbf{13} (2000), 202--211.
+\bibitem{gw} J. R. Griggs and M. Wu, Spanning trees in graphs of minimum degree 4 or 5, \emph{Discrete Math.} \textbf{104} (1992), 167--183.
+\bibitem{jah} S. Jahanbekam, Spanning trees with many leaves in graphs of minimum degree at least 7, \href{https://arxiv.org/abs/2609.30354}{arXiv:2609.30354} (2026).
+\bibitem{kw} D. J. Kleitman and D. B. West, Spanning trees with many leaves, \emph{SIAM J. Discrete Math.} \textbf{4} (1991), 99--106.
+\bibitem{sim} E. N. Simarova, A bound on the number of leaves in a spanning tree of a connected graph of minimum degree 6, \emph{Zap. Nauchn. Sem. POMI} \textbf{464} (2017), 112--131; English transl. in \emph{J. Math. Sci.} \textbf{236} (2019), no. 5, 542--553.
+\end{thebibliography}
+\end{document}

@@ -1,8 +1,13 @@
 # Explicit Counterexamples to Linial's Conjecture for All δ ≥ 9
 
-Formalization of deterministic constructions disproving Linial's many-leaf spanning tree
-conjecture for every minimum degree $\delta \ge 9$, produced under the research direction of
-Anh Luong (with mathematical constructions and proof drafts developed via AI-assisted research).
+Formalization of the deterministic constructions disproving Linial's many-leaf spanning tree
+conjecture for every minimum degree $\delta \ge 9$ from the unpublished internal manuscript
+[`paper/manuscript.tex`](../../paper/manuscript.tex)
+([PDF](../../paper/manuscript.pdf), dated `December 22, 2026`). The manuscript was
+never previously posted or published elsewhere (making this repository the first public
+presentation of the results); its constructions, informal proofs, and text were generated primarily
+by AI under the direction of Anh Luong in December 2026 prior to the logged `2026-12-22` Lean
+formalization sessions.
 
 ## 1. Definitions and statements
 
@@ -193,7 +198,7 @@ Search conducted on `2026-12-22` across arXiv, web search, and GitHub.
   algorithms, and noted failure of Linial's conjecture for large `δ` via random regular graphs.
 - **Alon and Wormald (2010)** (*High degree graphs contain large-star factors*, *Fête of
   Combinatorics and Computer Science*, Bolyai Soc. Math. Stud. **20**, Springer, pp. 9–21,
-  published; note that the manuscript bibliography lists volume 21) proved that every finite simple
+  published) proved that every finite simple
   graph of minimum degree `d` contains a spanning star forest whose components have size
   `Ω((d / log d)^{1/3})`.
 - **Jahanbekam (2026)** (*Spanning Trees with Many Leaves in Graphs of Minimum Degree at Least 7*,
