@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Explicit Counterexamples to Linial's Conjecture for All δ ≥ 9"
+  description: >-
+    For connected n-vertex simple graphs of minimum degree at least δ ≥ 3, Linial
+    conjectured that every such graph admits a spanning tree with at least
+    ((δ - 2)/(δ + 1)) * n + c_δ leaves for a constant c_δ depending only on δ.
+    This formalization establishes explicit deterministic infinite families of
+    counterexamples for every integer δ ≥ 9 (δ-regular whenever δ ≠ 11),
+    narrowing the remaining open degrees to δ ∈ {6, 7, 8}.
+
+
+    The formal proof derives a block-wiring decomposition for connected domination
+    numbers, an almost-regular realization lemma, and missed-set block bounds, then
+    instantiates a clique-block family (δ ∈ {12, 16} or δ ≥ 18, plus δ = 15), a
+    balanced complement-free covering family (δ ∈ {10, 13, 14, 17}), and
+    single-root attachment gadgets (δ = 9 and δ = 11). Table 2's numerical
+    lower-bound column from Jahanbekam (arXiv:2609.30354) is outside project scope.
+  authors:
+    - "Anh Luong"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Anh Luong"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C05", "05C35", "05C69"]
+
+sources:
+  - title: "Explicit Counterexamples to Linial's Conjecture for All δ ≥ 9"
+    authors:
+      - "Anh Luong"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original deterministic constructions and connected-domination proofs by Anh
+      Luong, verified for the first time in Lean 4 and Mathlib v4.37.0.
+  - title: "Spanning trees with many leaves"
+    authors:
+      - "Daniel J. Kleitman"
+      - "Douglas B. West"
+    type: "article"
+    location: "SIAM J. Discrete Math. 4 (1991), no. 1, 99-106"
+    relationship: "background"
+    note: "Records Linial's 1987 conjecture and settles δ = 3 and δ = 4."
+  - title: "Spanning trees in graphs of minimum degree 4 or 5"
+    authors:
+      - "Jerrold R. Griggs"
+      - "Ming-Shen Wu"
+    type: "article"
+    location: "Discrete Math. 104 (1992), no. 2, 167-183"
+    relationship: "background"
+    note: "Settles δ = 5 and gives algorithmic proofs for δ ∈ {4, 5}."
+  - title: "A bound on the number of leaves in a spanning tree of a connected graph of minimum degree 6"
+    authors:
+      - "Ekaterina N. Simarova"
+    type: "article"
+    location: "Zap. Nauchn. Sem. POMI 464 (2017), 112-131; English transl. J. Math. Sci. 236 (2019), no. 5, 542-553"
+    relationship: "background"
+    note: "Establishes l(n, 6) ≥ 11n/21 for minimum degree 6."
+  - title: "Transversal numbers of uniform hypergraphs"
+    authors:
+      - "Noga Alon"
+    type: "article"
+    location: "Graphs Combin. 6 (1990), no. 1, 1-4"
+    relationship: "background"
+    note: "Probabilistic hypergraph transversal bounds implying asymptotic failure of Linial's conjecture for large δ."
+  - title: "Connected domination and spanning trees with many leaves"
+    authors:
+      - "Yair Caro"
+      - "Douglas B. West"
+      - "Raphael Yuster"
+    type: "article"
+    location: "SIAM J. Discrete Math. 13 (2000), no. 2, 202-211"
+    relationship: "background"
+    note: "Upper bound γ_c(G) ≤ (1 + o_δ(1)) (ln(δ + 1)/(δ + 1)) n matching random regular graph counterexamples."
+  - title: "Spanning Trees with Many Leaves in Graphs of Minimum Degree at Least 7"
+    authors:
+      - "Sogol Jahanbekam"
+    id: "arXiv:2609.30354"
+    type: "article"
+    location: "https://arxiv.org/abs/2609.30354"
+    relationship: "background"
+    note: "Preprint (2026) providing recursive lower bounds cited for comparison in Section 6 Table 2; those lower bounds are outside project scope."
+
+related_formalizations:
+  - id: "https://github.com/luong-anh/many-leaves"
+    relationship: "other"
+    note: >-
+      Separate Lean v4.36.0 formalization of Jahanbekam's lower-bound theorem and
+      algorithm (arXiv:2609.30354v1); cited only for context and not imported or
+      consulted in proofs.
+
+status:
+  scope: >-
+    Proves all counterexample families and structural lemmas of the author's
+    original construction for all δ ≥ 9 (including regularity for δ ≠ 11), the
+    exact Table 2 upper-bound vs. Linial-target rational comparisons for
+    9 ≤ δ ≤ 18, and the Section 6 small-degree attachment remark for δ ≥ 3. Earlier
+    literature results cited for background and Jahanbekam's Table 2 numerical
+    lower-bound column are outside project scope. Zero sorrys remain outside
+    Challenge.lean and zero custom axioms are used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "LinialCounterexamplesChallenge.linial_conjecture_fails"
+    - "LinialCounterexamplesChallenge.theorem1"
+    - "LinialCounterexamplesChallenge.theorem1_part1"
+    - "LinialCounterexamplesChallenge.theorem1_part2"
+    - "LinialCounterexamplesChallenge.theorem1_part3"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini Helium (high reasoning effort)"]
+      framework: "Antigravity (via T3 Code)"
+      tool_setup: >-
+        formalize-math-paper v4.8.2 (https://github.com/vltanh/formalize-math-paper,
+        commit 3350ed3c32b367575f56f71c2b011ef75bbbe489); coordinating main session
+        for Phases 0-2 (configuration, manuscript inventory, numerical sanity
+        checks, and Lean v4.37.0 project layout).
+      cost:
+        wall_time: "0.23 h (13.8 min) active window in Phases 0-2"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+      prompting_notes: "Phases 0-2 interactive setup and inventory."
+    - method: "agent"
+      models: ["Gemini Hydrogen (xhigh reasoning effort)"]
+      framework: "Antigravity (via T3 Code)"
+      tool_setup: >-
+        formalize-math-paper v4.8.2 (commit 3350ed3c32b367575f56f71c2b011ef75bbbe489);
+        coordinating main session in Phases 3-6, 8, and 9 plus 10 sub-agents
+        (Statement Reviewer, 8 Phase 4 proof sub-agents up to 2 concurrent, and
+        Documentation Reviewer; 342 sub-agent model calls, 487 tool calls, 765,092
+        output / 2,372,818 input / 46,622,106 cache-read tokens).
+      cost:
+        wall_time: "1.75 h (105.0 min) sub-agent working time; part of 2.81 h active logged windows through OVERVIEW.md commit 2b322a9"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+      prompting_notes: "Statements-first baseline followed by three-wave parallel module proving, Comparator/Audit packaging, documentation, and Palomar packaging."
+    - method: "agent"
+      models: ["Gemini Hydrogen (medium reasoning effort)"]
+      framework: "Antigravity (via T3 Code)"
+      tool_setup: >-
+        formalize-math-paper v4.8.2 (commit 3350ed3c32b367575f56f71c2b011ef75bbbe489);
+        coordinating main session for Phase 7 cleanup.
+      cost:
+        wall_time: "0.25 h (15.1 min) active window in Phase 7"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+      prompting_notes: "Removed unreachable tactic branches in LinialCounterexamples.Structural.MissedSet."
+  spend_usd: "not tracked"
+  notes: >-
+    Phases 0-8 up to OVERVIEW.md commit 2b322a9 spanned 6.82 h wall-clock
+    (2.81 h across active logged session windows, excluding pauses between user
+    requests) with 10 launched sub-agents (peak concurrency 2, 1.75 h total
+    sub-agent work, 1 follow-up resumption on Documentation Reviewer). Main-session
+    token and tool-call totals are omitted because they are not aggregated across
+    session compactions by the platform. Full provenance metrics are recorded in
+    docs/LinialCounterexamples/CREDITS.md.
+
+fidelity:
+  divergences: >-
+    Original-results formalization reading finite graphs on Fintype vertices and
+    0-based Fin indices, with four strict-generality strengthenings proved in
+    Lean beyond the manuscript's parameter restrictions: lemma2_wiring holds for
+    arbitrary finite types and all portal counts p ≥ 1 (rather than p ∈ {2, 3});
+    prop4_missed_minDegree, prop4_missed_regular, prop4_missed_edgeless, and
+    prop4_missed_covering hold for all 1 ≤ p < δ, and prop4_missed_edgeless /
+    prop4_missed_covering omit the preamble bounds hM_card and hc_upper;
+    lemma5_attachment holds for all 1 ≤ p < δ without requiring δ ≥ 4 (so δ ≥ 2);
+    and remark6_small_degrees holds for all δ ≥ 3. In Section 6 Table 2, only
+    the author's exact upper-bound vs. Linial-target inequalities (table2_bounds)
+    are formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Statement Reviewer (Antigravity / Gemini Hydrogen, xhigh reasoning effort; Phase 3 independent audit of Lean statements and Challenge.lean against manuscript TeX)"
+    - "Documentation Reviewer (Antigravity / Gemini Hydrogen, xhigh reasoning effort; Phase 8 independent audit of OVERVIEW.md, README.md, and CREDITS.md against TeX, Lean sources, and run log)"
+  notes: >-
+    Independent AI sub-agents audited all formal statements against the
+    manuscript TeX prior to proving and verified all companion documentation;
+    scripts/Audit.lean checked 1,286 declarations for standard axioms only, and
+    Comparator verified Solution.lean against Challenge.lean (Lean default and
+    nanoda, plus a local 6-kernel --paranoid run). No human line-by-line review
+    of the Lean proofs has yet been performed.
+
+alignment:
+  namespace: "LinialCounterexamplesChallenge"
+  statements:
+    - source: "Theorem 1 (general statement)"
+      lean: "LinialCounterexamplesChallenge.theorem1"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Existence of positive integers b, m with b/m > 3/(δ+1) and L-block families realizing RealizesBlockParams for all δ ≥ 9 (even L for δ ∈ {9, 13, 15, 17}; δ-regular for δ ≠ 11)."
+    - source: "Theorem 1(i) (clique-block family)"
+      lean: "LinialCounterexamplesChallenge.theorem1_part1"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Explicit parameters (4, δ + w0 δ) for minimum degree δ and (4, δ + wReg δ) for δ-regular graphs across δ ∈ {12, 16} or δ ≥ 18, all L ≥ 2."
+    - source: "Theorem 1(ii) (covering family and δ = 15)"
+      lean: "LinialCounterexamplesChallenge.theorem1_part2"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Explicit δ-regular parameters (5, 18), (5, 23) (even L), (5, 24), (4, 21) (even L), and (5, 29) (even L) for δ ∈ {10, 13, 14, 15, 17}."
+    - source: "Theorem 1(iii) (attachment gadgets for δ = 9 and δ = 11)"
+      lean: "LinialCounterexamplesChallenge.theorem1_part3"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Explicit 9-regular parameters (7, 23) for even L ≥ 2 and minimum-degree-11 parameters (8, 31) for all L ≥ 2."
+    - source: "Section 1 main refutation corollary"
+      lean: "LinialCounterexamplesChallenge.linial_conjecture_fails"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Proves ¬ LinialConjectureFor δ for every integer δ ≥ 9."
+    - source: "Compared theorem: connected domination number of K_n"
+      lean: "LinialCounterexamplesChallenge.connectedDomNumber_completeGraph"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Calibrates connectedDomNumber on complete graphs (1 ≤ n → γ_c(K_n) = 1)."
+    - source: "Compared theorem: maximum leaves of K_n"
+      lean: "LinialCounterexamplesChallenge.maxLeaves_completeGraph"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Calibrates maxLeaves on complete graphs (3 ≤ n → L_max(K_n) = n - 1)."
+    - source: "Compared theorem: connected domination number of C_n"
+      lean: "LinialCounterexamplesChallenge.connectedDomNumber_cycleGraph"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Calibrates connectedDomNumber on cycle graphs (3 ≤ n → γ_c(C_n) = n - 2)."
+    - source: "Compared theorem: maximum leaves of C_n"
+      lean: "LinialCounterexamplesChallenge.maxLeaves_cycleGraph"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Calibrates maxLeaves on cycle graphs (3 ≤ n → L_max(C_n) = 2)."
+    - source: "Compared theorem: extremal value l(4, 3)"
+      lean: "LinialCounterexamplesChallenge.linialMaxLeaf_four_three"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Calibrates linialMaxLeaf at n = 4, δ = 3 (linialMaxLeaf 4 3 = 3)."
+    - source: "Compared theorem: w0(12) = 5"
+      lean: "LinialCounterexamplesChallenge.w0_twelve"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Verifies exact Nat.ceil / Real.sqrt rounding in w0 at δ = 12."
+    - source: "Compared theorem: w_reg(19) = 7"
+      lean: "LinialCounterexamplesChallenge.wReg_nineteen"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Verifies parity adjustment in wReg at δ = 19."
+    - source: "Section 1 leaf-domination duality identity"
+      lean: "LinialCounterexamplesChallenge.maxLeaves_eq_sub_connectedDomNumber"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "L_max(G) = |V| - γ_c(G) for connected finite simple graphs with |V| ≥ 3."
+    - source: "Section 1 connected-domination equivalence"
+      lean: "LinialCounterexamplesChallenge.linialConjectureFor_iff_connectedDomNumber"
+      module: "LinialCounterexamples.Challenge"
+      status: "proved"
+      note: "Equivalence between LinialConjectureFor δ and γ_c(G) ≤ (3/(δ+1)) n - c for δ ≥ 3."
+
+acknowledgements: >-
+  Formalized in Lean 4 v4.37.0 with Mathlib v4.37.0; verified against Palomar
+  Comparator and packaged following formalize-math-paper v4.8.2.
