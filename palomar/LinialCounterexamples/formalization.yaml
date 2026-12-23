@@ -30,18 +30,22 @@ classification:
 
 sources:
   - title: "Explicit Counterexamples to Linial's Conjecture for All δ ≥ 9"
-    authors:
-      - "Anh Luong"
+    contributors:
+      - name: "Anh Luong"
+        role: "research and formalization director"
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original deterministic constructions and connected-domination proofs by Anh
-      Luong, verified for the first time in Lean 4 and Mathlib v4.37.0.
+      Original deterministic constructions and connected-domination proofs
+      developed through AI-assisted research under the direction of Anh Luong
+      (who did not personally write the mathematical or Lean proofs), verified
+      for the first time in Lean 4 and Mathlib v4.37.0; see automation and
+      docs/LinialCounterexamples/CREDITS.md.
   - title: "Spanning trees with many leaves"
     authors:
       - "Daniel J. Kleitman"
       - "Douglas B. West"
-    type: "article"
+    type: "paper"
     location: "SIAM J. Discrete Math. 4 (1991), no. 1, 99-106"
     relationship: "background"
     note: "Records Linial's 1987 conjecture and settles δ = 3 and δ = 4."
@@ -49,21 +53,21 @@ sources:
     authors:
       - "Jerrold R. Griggs"
       - "Ming-Shen Wu"
-    type: "article"
+    type: "paper"
     location: "Discrete Math. 104 (1992), no. 2, 167-183"
     relationship: "background"
     note: "Settles δ = 5 and gives algorithmic proofs for δ ∈ {4, 5}."
   - title: "A bound on the number of leaves in a spanning tree of a connected graph of minimum degree 6"
     authors:
       - "Ekaterina N. Simarova"
-    type: "article"
+    type: "paper"
     location: "Zap. Nauchn. Sem. POMI 464 (2017), 112-131; English transl. J. Math. Sci. 236 (2019), no. 5, 542-553"
     relationship: "background"
     note: "Establishes l(n, 6) ≥ 11n/21 for minimum degree 6."
   - title: "Transversal numbers of uniform hypergraphs"
     authors:
       - "Noga Alon"
-    type: "article"
+    type: "paper"
     location: "Graphs Combin. 6 (1990), no. 1, 1-4"
     relationship: "background"
     note: "Probabilistic hypergraph transversal bounds implying asymptotic failure of Linial's conjecture for large δ."
@@ -72,7 +76,7 @@ sources:
       - "Yair Caro"
       - "Douglas B. West"
       - "Raphael Yuster"
-    type: "article"
+    type: "paper"
     location: "SIAM J. Discrete Math. 13 (2000), no. 2, 202-211"
     relationship: "background"
     note: "Upper bound γ_c(G) ≤ (1 + o_δ(1)) (ln(δ + 1)/(δ + 1)) n matching random regular graph counterexamples."
@@ -80,7 +84,7 @@ sources:
     authors:
       - "Sogol Jahanbekam"
     id: "arXiv:2609.30354"
-    type: "article"
+    type: "paper"
     location: "https://arxiv.org/abs/2609.30354"
     relationship: "background"
     note: "Preprint (2026) providing recursive lower bounds cited for comparison in Section 6 Table 2; those lower bounds are outside project scope."
@@ -95,22 +99,46 @@ related_formalizations:
 
 status:
   scope: >-
-    Proves all counterexample families and structural lemmas of the author's
-    original construction for all δ ≥ 9 (including regularity for δ ≠ 11), the
-    exact Table 2 upper-bound vs. Linial-target rational comparisons for
-    9 ≤ δ ≤ 18, and the Section 6 small-degree attachment remark for δ ≥ 3. Earlier
-    literature results cited for background and Jahanbekam's Table 2 numerical
-    lower-bound column are outside project scope. Zero sorrys remain outside
-    Challenge.lean and zero custom axioms are used.
+    Proves all counterexample families and structural lemmas of the
+    deterministic constructions for all δ ≥ 9 (including regularity for
+    δ ≠ 11), the exact Table 2 upper-bound vs. Linial-target rational
+    comparisons for 9 ≤ δ ≤ 18, and the Section 6 small-degree attachment remark
+    for δ ≥ 3. Earlier literature results cited for background and
+    Jahanbekam's Table 2 numerical lower-bound column are outside project scope.
+    Zero sorrys remain outside Challenge.lean and only Lean's three standard
+    axioms are used.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   main_results:
-    - "LinialCounterexamplesChallenge.linial_conjecture_fails"
-    - "LinialCounterexamplesChallenge.theorem1"
-    - "LinialCounterexamplesChallenge.theorem1_part1"
-    - "LinialCounterexamplesChallenge.theorem1_part2"
-    - "LinialCounterexamplesChallenge.theorem1_part3"
+    - declaration: "LinialCounterexamplesChallenge.linial_conjecture_fails"
+      file: "palomar/LinialCounterexamples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/LinialCounterexamples/comparator.json"
+    - declaration: "LinialCounterexamplesChallenge.theorem1"
+      file: "palomar/LinialCounterexamples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/LinialCounterexamples/comparator.json"
+    - declaration: "LinialCounterexamplesChallenge.theorem1_part1"
+      file: "palomar/LinialCounterexamples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/LinialCounterexamples/comparator.json"
+    - declaration: "LinialCounterexamplesChallenge.theorem1_part2"
+      file: "palomar/LinialCounterexamples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/LinialCounterexamples/comparator.json"
+    - declaration: "LinialCounterexamplesChallenge.theorem1_part3"
+      file: "palomar/LinialCounterexamples/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "palomar/LinialCounterexamples/comparator.json"
 
 automation:
   methods:
@@ -173,8 +201,8 @@ fidelity:
     prop4_missed_covering omit the preamble bounds hM_card and hc_upper;
     lemma5_attachment holds for all 1 ≤ p < δ without requiring δ ≥ 4 (so δ ≥ 2);
     and remark6_small_degrees holds for all δ ≥ 3. In Section 6 Table 2, only
-    the author's exact upper-bound vs. Linial-target inequalities (table2_bounds)
-    are formalized.
+    the manuscript's exact upper-bound vs. Linial-target inequalities
+    (table2_bounds) are formalized.
 
 review:
   status: "agent-reviewed"

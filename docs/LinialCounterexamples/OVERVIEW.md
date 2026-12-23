@@ -1,7 +1,8 @@
 # Explicit Counterexamples to Linial's Conjecture for All δ ≥ 9
 
-Formalization of Anh Luong's deterministic construction disproving Linial's many-leaf spanning
-tree conjecture for every minimum degree $\delta \ge 9$.
+Formalization of deterministic constructions disproving Linial's many-leaf spanning tree
+conjecture for every minimum degree $\delta \ge 9$, produced under the research direction of
+Anh Luong (with mathematical constructions and proof drafts developed via AI-assisted research).
 
 ## 1. Definitions and statements
 
