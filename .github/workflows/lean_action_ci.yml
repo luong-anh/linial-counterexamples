@@ -33,3 +33,4 @@ jobs:
         run: >-
           python3 scripts/check_md_tables.py README.md
           docs/LinialCounterexamples/OVERVIEW.md docs/LinialCounterexamples/CREDITS.md
+          LinialCounterexamples/Basic/README.md

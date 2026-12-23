@@ -218,7 +218,7 @@ Search conducted on `2026-12-22` across arXiv, web search, and GitHub.
 - [`luong-anh/many-leaves`](https://github.com/luong-anh/many-leaves) (GitHub, public repository,
   Lean `v4.36.0`, updated `2026-12-18`) formalizes Jahanbekam's lower-bound theorem and algorithm
   from `arXiv:2609.30354v1`. No prior formalization of deterministic counterexamples to Linial's
-  conjecture was found.
+  conjecture was found in the `2026-12-22` search across GitHub and the Lean literature.
 
 ## 4. Verification
 

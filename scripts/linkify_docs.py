@@ -39,7 +39,8 @@ from pathlib import Path
 
 # ---- configuration -------------------------------------------------------------------------
 # The Markdown documents to process.
-DOCS = ['README.md', 'docs/LinialCounterexamples/OVERVIEW.md', 'docs/LinialCounterexamples/CREDITS.md']
+DOCS = ['README.md', 'docs/LinialCounterexamples/OVERVIEW.md', 'docs/LinialCounterexamples/CREDITS.md',
+        'LinialCounterexamples/Basic/README.md']
 # Namespaces in which the documents name declarations without their prefix, most specific last:
 # the library, then its Challenge.
 NAMESPACES = ['LinialCounterexamples', 'LinialCounterexamplesChallenge']
