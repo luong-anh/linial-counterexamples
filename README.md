@@ -1,6 +1,7 @@
 # Explicit Counterexamples to Linial's Conjecture for All δ ≥ 9
 
 [![Lean CI](https://github.com/luong-anh/linial-counterexamples/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/luong-anh/linial-counterexamples/actions/workflows/lean_action_ci.yml)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000107.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000107)
 
 Linial (1987) conjectured that every connected $n$-vertex simple graph ($n > \delta \ge 3$) of
 minimum degree at least $\delta$ contains a spanning tree with at least
