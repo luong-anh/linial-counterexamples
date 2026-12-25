@@ -14,9 +14,9 @@ How this formalization was made, from the run log and the session transcripts.
   [`paper/manuscript.tex`](../../paper/manuscript.tex) (compiled PDF:
   [`paper/manuscript.pdf`](../../paper/manuscript.pdf), dated
   `December 22, 2026`) were generated primarily by AI under the direction of Anh Luong prior to
-  the logged formalization sessions. The manuscript was an unpublished internal draft and had never
-  been posted or published elsewhere; this repository and Palomar submission are the first public
-  presentation of the results.
+  the logged formalization sessions. The draft was unpublished at the time of formalization.
+  The [Hexagon preprint (2612.07341v1)](https://hexagonmath.org/2612.07341v1) was posted on
+  December 24, 2026.
 - Lean formalization (`2026-12-22`): Lean definitions, statements, proofs, verification scripts,
   and formalization documentation were generated from that internal draft by Antigravity in
   T3 Code across two session segments on `2026-12-22`, using:

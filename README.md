@@ -3,6 +3,9 @@
 [![Lean CI](https://github.com/luong-anh/linial-counterexamples/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/luong-anh/linial-counterexamples/actions/workflows/lean_action_ci.yml)
 [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000107.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000107)
 
+The [Hexagon preprint (2612.07341v1)](https://hexagonmath.org/2612.07341v1) was posted on
+December 24, 2026.
+
 Linial (1987) conjectured that every connected $n$-vertex simple graph ($n > \delta \ge 3$) of
 minimum degree at least $\delta$ contains a spanning tree with at least
 $\frac{\delta - 2}{\delta + 1}n + c_\delta$ leaves for a constant $c_\delta$ depending only on
@@ -11,10 +14,9 @@ sufficiently large $\delta$ via random regular graphs, to our knowledge no compa
 failure degree had been established in the literature surveyed on `2026-12-22`. This repository
 formalizes deterministic block-wiring, missed-set, covering, and single-root attachment
 constructions refuting Linial's conjecture for every integer $\delta \ge 9$ ($\delta$-regular
-for every $\delta \ge 9$ except $\delta = 11$) from the unpublished internal manuscript
+for every $\delta \ge 9$ except $\delta = 11$) from the December 22, 2026 manuscript draft
 [`paper/manuscript.tex`](paper/manuscript.tex)
-([PDF](paper/manuscript.pdf), dated `December 22, 2026`), which had never been posted
-or published previously—making this repository the first public presentation of these results.
+([PDF](paper/manuscript.pdf)), which was unpublished at the time of formalization.
 Research direction, maintenance, and scope were led by Anh Luong, who did not personally write the
 mathematical or Lean proofs: the mathematical constructions, informal proofs, and manuscript drafts
 were generated primarily by AI under Anh Luong's direction in December 2026 prior to
@@ -111,7 +113,7 @@ Full definitions, proof structure, and all formal generalizations appear in [`OV
 | [`LinialCounterexamples/`](LinialCounterexamples) | Shared definitions (`Defs.lean`), `Introduction.lean`, graph/multigraph helpers (`Basic/`), structural reductions (`Structural/`), gadgets (`Gadget/`), families (`CliqueFamily.lean`, `CoveringFamily.lean`), and `Main.lean` |
 | [`palomar/LinialCounterexamples/`](palomar/LinialCounterexamples) | Statement of record ([`Challenge.lean`](palomar/LinialCounterexamples/Challenge.lean)), verified proofs ([`Solution.lean`](palomar/LinialCounterexamples/Solution.lean)), and Comparator configuration ([`comparator.json`](palomar/LinialCounterexamples/comparator.json)) |
 | [`docs/LinialCounterexamples/`](docs/LinialCounterexamples) | Formalization overview and literature review ([`OVERVIEW.md`](docs/LinialCounterexamples/OVERVIEW.md)), and provenance metrics ([`CREDITS.md`](docs/LinialCounterexamples/CREDITS.md)) |
-| [`paper/`](paper) | Unpublished internal manuscript ([`manuscript.tex`](paper/manuscript.tex) and [`manuscript.pdf`](paper/manuscript.pdf), dated `December 22, 2026`) |
+| [`paper/`](paper) | December 22, 2026 manuscript draft used for the Lean formalization ([`manuscript.tex`](paper/manuscript.tex) and [`manuscript.pdf`](paper/manuscript.pdf)) |
 | [`scripts/`](scripts) | Axiom audit (`Audit.lean`), Challenge def sync (`sync_challenge_defs.py`), doc linker (`linkify_docs.py`), and Markdown table checker (`check_md_tables.py`) |
 
 ## Related work, credits, and license
@@ -124,7 +126,7 @@ Full definitions, proof structure, and all formal generalizations appear in [`OV
   Section 3).
 - **Credits**: Research direction, maintenance, and scope by Anh Luong (who did not personally
   write the mathematical or Lean proofs). Mathematical constructions, informal proofs, and the
-  unpublished internal manuscript ([`manuscript.tex`](paper/manuscript.tex),
+  manuscript draft ([`manuscript.tex`](paper/manuscript.tex),
   [`manuscript.pdf`](paper/manuscript.pdf), dated `December 22, 2026`)
   were generated primarily by AI under Anh Luong's direction in December 2026 prior to
   formalization; Lean 4 statements, Lean proofs, verification scripts, and formalization
