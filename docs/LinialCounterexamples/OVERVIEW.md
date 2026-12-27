@@ -33,8 +33,8 @@ with the Palomar statement of record live identically in [`LinialCounterexamples
 | Rooted CDS number | $\gamma_c(H; a)$ | [`rootedConnectedDomNumber`](../../LinialCounterexamples/Structural/RootedDomination.lean#L17) | Minimum `C.ncard` of a CDS `C` containing root `a` |
 | Wiring block | $(P, S, W)$ | [`WiringBlock`](../../LinialCounterexamples/Structural/Wiring.lean#L22) | Partitioned connected graph with clique portals `P` complete to `S` and nonadjacent to `W` |
 | Multigraph wiring | $G_T$ | [`wiredGraph`](../../LinialCounterexamples/Structural/Wiring.lean#L69) | Replaces vertices of a connected loopless multigraph `T` ([`SimpleGraph.LooplessMultigraph`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L24)) with copies of `B` via portal incidence bijections |
-| Missed-set block | — | [`missedSetBlock`](../../LinialCounterexamples/Structural/MissedSet.lean#L40) | Block with `Hᶜ` on `W`, `y ∈ S` adjacent to `j ∈ W` iff `y ∉ M j`, and `G_S` on `S` |
-| Attachment block | — | [`attachmentBlock`](../../LinialCounterexamples/Gadget/Attachment.lean#L32) | Block attaching `(W, a)` to `K_δ = P ∪ S` via complete edges between `a` and `S` |
+| Missed-set block | — | [`missedSetBlock`](../../LinialCounterexamples/Structural/MissedSet.lean#L52) | Block with `Hᶜ` on `W`, `y ∈ S` adjacent to `j ∈ W` iff `y ∉ M j`, and `G_S` on `S` |
+| Attachment block | — | [`attachmentBlock`](../../LinialCounterexamples/Gadget/Attachment.lean#L44) | Block attaching `(W, a)` to `K_δ = P ∪ S` via complete edges between `a` and `S` |
 
 ### Baseline checks and representation bridges
 
@@ -61,7 +61,7 @@ the refutation criterion:
 - [`LinialCounterexamplesChallenge.linialConjectureFor_iff_connectedDomNumber`](../../palomar/LinialCounterexamples/Challenge.lean#L142): for every
   `δ ≥ 3`, `LinialConjectureFor δ` is equivalent to the existence of `c : ℝ` such that
   `connectedDomNumber G ≤ 3 / (δ + 1) * n - c` for all admissible `n`-vertex graphs `G` (`n > δ`).
-- [`not_linialConjectureFor_of_family`](../../LinialCounterexamples/Introduction.lean#L474): any infinite family at `L * m` vertices with
+- [`not_linialConjectureFor_of_family`](../../LinialCounterexamples/Introduction.lean#L413): any infinite family at `L * m` vertices with
   `γ_c(G) ≥ b * L - 2` and `b / m > 3 / (δ + 1)` refutes `LinialConjectureFor δ`.
 
 ### Main results and parameter families
@@ -73,26 +73,26 @@ the refutation criterion:
 | Clique family (`δ ∈ {12, 16}` or `δ ≥ 18`) | [`LinialCounterexamplesChallenge.theorem1_part1`](../../palomar/LinialCounterexamples/Challenge.lean#L166) | Parameters `(4, δ + w0 δ)` (`minDegree = δ`) and `(4, δ + wReg δ)` (`δ`-regular) for all `L ≥ 2` |
 | Covering + `δ = 15` (`δ ∈ {10, 13, 14, 15, 17}`) | [`LinialCounterexamplesChallenge.theorem1_part2`](../../palomar/LinialCounterexamples/Challenge.lean#L177) | Regular parameters `(5, 18)`, `(5, 23)` (even `L`), `(5, 24)`, `(4, 21)` (even `L`), `(5, 29)` (even `L`) |
 | Attachment gadgets (`δ = 9, 11`) | [`LinialCounterexamplesChallenge.theorem1_part3`](../../palomar/LinialCounterexamples/Challenge.lean#L193) | Regular `(7, 23)` for `δ = 9` (even `L`) and min-degree `(8, 31)` for `δ = 11` (all `L ≥ 2`) |
-| Section 1 concrete example | [`delta9_example`](../../LinialCounterexamples/Main.lean#L119) | For `2 ≤ L` with `Even L`, explicit 9-regular family at `n = 23 * L` with `maxLeaves G = 16 * L + 2` and `16/23 < 7/10` |
-| Table 2 asymptotic inequalities | [`table2_bounds`](../../LinialCounterexamples/Main.lean#L131) | Exact rational comparisons `1 - b/m < (δ - 2)/(δ + 1)` across `9 ≤ δ ≤ 18` |
-| Section 6 Remark 8 (`3 ≤ δ`) | [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L149) | For `3 ≤ δ` and connected `(W, a)` with `deg_W(a) = 2` and nonroot degrees `≥ δ`, slope equivalence `↔ γ_c(W; a) > (3\|V_W\| - 3)/(δ + 1)` and refutation `¬ LinialConjectureFor δ` |
+| Section 1 concrete example | [`delta9_example`](../../LinialCounterexamples/Main.lean#L112) | For `2 ≤ L` with `Even L`, explicit 9-regular family at `n = 23 * L` with `maxLeaves G = 16 * L + 2` and `16/23 < 7/10` |
+| Table 2 asymptotic inequalities | [`table2_bounds`](../../LinialCounterexamples/Main.lean#L124) | Exact rational comparisons `1 - b/m < (δ - 2)/(δ + 1)` across `9 ≤ δ ≤ 18` |
+| Section 6 Remark 8 (`3 ≤ δ`) | [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L142) | For `3 ≤ δ` and connected `(W, a)` with `deg_W(a) = 2` and nonroot degrees `≥ δ`, slope equivalence `↔ γ_c(W; a) > (3\|V_W\| - 3)/(δ + 1)` and refutation `¬ LinialConjectureFor δ` |
 
-In Section 6, [`table2_bounds`](../../LinialCounterexamples/Main.lean#L131) covers every exact asymptotic upper-bound vs. Linial-target inequality
+In Section 6, [`table2_bounds`](../../LinialCounterexamples/Main.lean#L124) covers every exact asymptotic upper-bound vs. Linial-target inequality
 for `9 ≤ δ ≤ 18`; Jahanbekam's numerical lower-bound column from Table 2 is omitted by project scope.
 
 ### Generalizations proved in Lean beyond the manuscript text
 
-- [`lemma2_wiring`](../../LinialCounterexamples/Structural/Wiring.lean#L576) holds for arbitrary finite portal, interior, gadget, and base-graph vertex types
+- [`lemma2_wiring`](../../LinialCounterexamples/Structural/Wiring.lean#L432) holds for arbitrary finite portal, interior, gadget, and base-graph vertex types
   (`[Fintype P]`, `[Fintype S]`, `[Fintype W]`, `[Fintype V_T]`) with `1 ≤ Fintype.card P` and
   `2 ≤ Fintype.card V_T`, generalizing `p ∈ {2, 3}` in the manuscript.
-- [`prop4_missed_minDegree`](../../LinialCounterexamples/Structural/MissedSet.lean#L278), [`prop4_missed_regular`](../../LinialCounterexamples/Structural/MissedSet.lean#L329), [`prop4_missed_edgeless`](../../LinialCounterexamples/Structural/MissedSet.lean#L409), and
-  [`prop4_missed_covering`](../../LinialCounterexamples/Structural/MissedSet.lean#L473) are proved for all `1 ≤ p < δ` rather than only `p ∈ {2, 3}`.
-- [`prop4_missed_edgeless`](../../LinialCounterexamples/Structural/MissedSet.lean#L409) and [`prop4_missed_covering`](../../LinialCounterexamples/Structural/MissedSet.lean#L473) drop the missed-set cardinality and miss-count
+- [`prop4_missed_minDegree`](../../LinialCounterexamples/Structural/MissedSet.lean#L191), [`prop4_missed_regular`](../../LinialCounterexamples/Structural/MissedSet.lean#L232), [`prop4_missed_edgeless`](../../LinialCounterexamples/Structural/MissedSet.lean#L287), and
+  [`prop4_missed_covering`](../../LinialCounterexamples/Structural/MissedSet.lean#L341) are proved for all `1 ≤ p < δ` rather than only `p ∈ {2, 3}`.
+- [`prop4_missed_edgeless`](../../LinialCounterexamples/Structural/MissedSet.lean#L287) and [`prop4_missed_covering`](../../LinialCounterexamples/Structural/MissedSet.lean#L341) drop the missed-set cardinality and miss-count
   upper-bound hypotheses (`hM_card`, `hc_upper`) from Proposition 4's preamble, holding for every
   `M` satisfying the covering conditions and every internal graph `G_S : SimpleGraph (Fin (δ - p))`.
-- [`lemma5_attachment`](../../LinialCounterexamples/Gadget/Attachment.lean#L420) is proved for all `1 ≤ p < δ` without requiring `δ ≥ 4`, holding for every
+- [`lemma5_attachment`](../../LinialCounterexamples/Gadget/Attachment.lean#L282) is proved for all `1 ≤ p < δ` without requiring `δ ≥ 4`, holding for every
   `δ ≥ 2`.
-- [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L149) is proved for all `δ ≥ 3`, subsuming `δ ∈ {6, 7, 8}`.
+- [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L142) is proved for all `δ ≥ 3`, subsuming `δ ∈ {6, 7, 8}`.
 
 ## 2. Proof outline
 
@@ -100,20 +100,20 @@ The formal proof spans thirteen modules under [`LinialCounterexamples/`](../../L
 decomposition:
 
 1. **Duality and refutation criterion** ([`LinialCounterexamples.Introduction`](../../LinialCounterexamples/Introduction.lean)):
-   [`LinialCounterexamples.maxLeaves_eq_sub_connectedDomNumber`](../../LinialCounterexamples/Introduction.lean#L185) converts spanning-tree leaf
+   [`LinialCounterexamples.maxLeaves_eq_sub_connectedDomNumber`](../../LinialCounterexamples/Introduction.lean#L170) converts spanning-tree leaf
    maximization into connected domination minimization (`γ_c(G)`). Non-leaves of a spanning tree
    induce a connected dominating set; conversely, any spanning tree of a minimal connected dominating
    set extends by attaching every outside vertex to an adjacent dominating vertex without creating
-   new non-leaves. [`not_linialConjectureFor_of_family`](../../LinialCounterexamples/Introduction.lean#L474) then deduces `¬ LinialConjectureFor δ` from
+   new non-leaves. [`not_linialConjectureFor_of_family`](../../LinialCounterexamples/Introduction.lean#L413) then deduces `¬ LinialConjectureFor δ` from
    any infinite `L`-block family whose growth rate `b/m` exceeds `3/(δ+1)`.
 2. **Global-to-local wiring reduction** ([`LinialCounterexamples.Structural.RootedDomination`](../../LinialCounterexamples/Structural/RootedDomination.lean),
    [`LinialCounterexamples.Structural.Wiring`](../../LinialCounterexamples/Structural/Wiring.lean),
    [`LinialCounterexamples.Basic.Combinatorics.SimpleGraph.Multigraph`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean)):
    Linking `L ≥ 2` copies of a [`WiringBlock`](../../LinialCounterexamples/Structural/Wiring.lean#L22) along a connected `p`-regular loopless multigraph `T`
-   ([`SimpleGraph.LooplessMultigraph.cycleWiring`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L135) for `p = 2` on all `L ≥ 2`;
-   [`SimpleGraph.LooplessMultigraph.cubicWiring`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L198) for `p = 3` on even `L ≥ 2`) preserves connectivity
-   ([`wiredGraph_connected`](../../LinialCounterexamples/Structural/Wiring.lean#L91)) and interior degrees ([`wiredGraph_nonportal_degree`](../../LinialCounterexamples/Structural/Wiring.lean#L220)), and fixes portal
-   degrees at `|P| + |S|` ([`wiredGraph_portal_degree`](../../LinialCounterexamples/Structural/Wiring.lean#L137)). [`lemma2_wiring`](../../LinialCounterexamples/Structural/Wiring.lean#L576) proves
+   ([`SimpleGraph.LooplessMultigraph.cycleWiring`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L127) for `p = 2` on all `L ≥ 2`;
+   [`SimpleGraph.LooplessMultigraph.cubicWiring`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L153) for `p = 3` on even `L ≥ 2`) preserves connectivity
+   ([`wiredGraph_connected`](../../LinialCounterexamples/Structural/Wiring.lean#L91)) and interior degrees ([`wiredGraph_nonportal_degree`](../../LinialCounterexamples/Structural/Wiring.lean#L189)), and fixes portal
+   degrees at `|P| + |S|` ([`wiredGraph_portal_degree`](../../LinialCounterexamples/Structural/Wiring.lean#L123)). [`lemma2_wiring`](../../LinialCounterexamples/Structural/Wiring.lean#L432) proves
    `γ_c(G_T) = (γ_c(B'; q) + 1) * L - 2`: any global connected dominating set projects onto a
    connected block quotient graph `H_C` with at least `L - 1` inter-block edges, forcing at least
    `2L - 2` portals alongside `γ_c(B'; q) - 1` non-portal vertices per block, while conversely
@@ -122,45 +122,45 @@ decomposition:
 3. **Almost-regular realization and missed-set blocks**
    ([`LinialCounterexamples.Basic.Combinatorics.SimpleGraph.AlmostRegular`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean),
    [`LinialCounterexamples.Structural.MissedSet`](../../LinialCounterexamples/Structural/MissedSet.lean)):
-   [`SimpleGraph.exists_degree_eq_of_sub_le_one`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean#L311) constructs a simple graph realizing any degree
+   [`SimpleGraph.exists_degree_eq_of_sub_le_one`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean#L213) constructs a simple graph realizing any degree
    sequence `d : Fin s → ℕ` with `d i ≤ s - 1`, `|d i - d j| ≤ 1`, and even sum by starting from
    an arbitrary `(∑ i, d i) / 2`-edge subgraph of `K_s` and decreasing `∑ i, (G.degree i)^2` via
-   edge switches. [`missedSetBlock`](../../LinialCounterexamples/Structural/MissedSet.lean#L40) combines `K_δ = P ∪ S` modifications `M_j ⊂ S` (`G_S` on `S`,
+   edge switches. [`missedSetBlock`](../../LinialCounterexamples/Structural/MissedSet.lean#L52) combines `K_δ = P ∪ S` modifications `M_j ⊂ S` (`G_S` on `S`,
    `Hᶜ` on `W`):
-   - [`prop4_missed_minDegree`](../../LinialCounterexamples/Structural/MissedSet.lean#L278) (`G_S = K_s`) and [`prop4_missed_regular`](../../LinialCounterexamples/Structural/MissedSet.lean#L329) (realizing balanced `G_S` via
-     [`SimpleGraph.exists_degree_eq_of_sub_le_one`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean#L311)) establish minimum degree `δ` and `δ`-regularity;
-   - [`prop4_missed_edgeless`](../../LinialCounterexamples/Structural/MissedSet.lean#L409) proves `γ_c(G_T) = 4L - 2` (`γ_c(B'; q) = 3`) when `H = ⊥` and `M`
+   - [`prop4_missed_minDegree`](../../LinialCounterexamples/Structural/MissedSet.lean#L191) (`G_S = K_s`) and [`prop4_missed_regular`](../../LinialCounterexamples/Structural/MissedSet.lean#L232) (realizing balanced `G_S` via
+     [`SimpleGraph.exists_degree_eq_of_sub_le_one`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean#L213)) establish minimum degree `δ` and `δ`-regularity;
+   - [`prop4_missed_edgeless`](../../LinialCounterexamples/Structural/MissedSet.lean#L287) proves `γ_c(G_T) = 4L - 2` (`γ_c(B'; q) = 3`) when `H = ⊥` and `M`
      covers `S`;
-   - [`prop4_missed_covering`](../../LinialCounterexamples/Structural/MissedSet.lean#L473) proves `γ_c(G_T) = 5L - 2` (`γ_c(B'; q) = 4`) when `H` is
+   - [`prop4_missed_covering`](../../LinialCounterexamples/Structural/MissedSet.lean#L341) proves `γ_c(G_T) = 5L - 2` (`γ_c(B'; q) = 4`) when `H` is
      disconnected and `M` satisfies conditions `(C1)` and `(C2)`.
 4. **Infinite families and gadgets**:
    - **Clique family** ([`LinialCounterexamples.CliqueFamily`](../../LinialCounterexamples/CliqueFamily.lean)): for `δ ∈ {12, 16}` or `18 ≤ δ`
-     (`p = 2`, `s = δ - 2`, `w ∈ {w0 δ, wReg δ}`), [`cliqueMissedSets`](../../LinialCounterexamples/CliqueFamily.lean#L167) takes cyclic intervals of size
+     (`p = 2`, `s = δ - 2`, `w ∈ {w0 δ, wReg δ}`), [`cliqueMissedSets`](../../LinialCounterexamples/CliqueFamily.lean#L139) takes cyclic intervals of size
      `w - 3` wrapped around `Fin s`. [`w0_eq_sInf`](../../LinialCounterexamples/CliqueFamily.lean#L56), [`eq3_1_strict`](../../LinialCounterexamples/CliqueFamily.lean#L64), and [`clique_params_bounds`](../../LinialCounterexamples/CliqueFamily.lean#L90) verify
-     `3w < δ + 4` and `4/(δ+w) > 3/(δ+1)`, while [`cliqueMissedSets_cover`](../../LinialCounterexamples/CliqueFamily.lean#L199),
-     [`cliqueMissedSets_missCount_bounds`](../../LinialCounterexamples/CliqueFamily.lean#L344), and [`cliqueFamily_parity`](../../LinialCounterexamples/CliqueFamily.lean#L369) check covering, miss-count
-     balance, and parity to yield [`cliqueFamily_minDegree`](../../LinialCounterexamples/CliqueFamily.lean#L445) and [`cliqueFamily_regular`](../../LinialCounterexamples/CliqueFamily.lean#L512). For `δ = 15`,
-     [`degree15MissedSets`](../../LinialCounterexamples/CliqueFamily.lean#L600) (`p = 3`, `s = 12`, `w = 6`, disjoint pairs `M_j = {2j, 2j+1}`) gives
-     [`degree15_regular`](../../LinialCounterexamples/CliqueFamily.lean#L619) along [`SimpleGraph.LooplessMultigraph.cubicWiring`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L198) for even `L ≥ 2`.
+     `3w < δ + 4` and `4/(δ+w) > 3/(δ+1)`, while [`cliqueMissedSets_cover`](../../LinialCounterexamples/CliqueFamily.lean#L171),
+     [`cliqueMissedSets_missCount_bounds`](../../LinialCounterexamples/CliqueFamily.lean#L254), and [`cliqueFamily_parity`](../../LinialCounterexamples/CliqueFamily.lean#L270) check covering, miss-count
+     balance, and parity to yield [`cliqueFamily_minDegree`](../../LinialCounterexamples/CliqueFamily.lean#L298) and [`cliqueFamily_regular`](../../LinialCounterexamples/CliqueFamily.lean#L330). For `δ = 15`,
+     [`degree15MissedSets`](../../LinialCounterexamples/CliqueFamily.lean#L376) (`p = 3`, `s = 12`, `w = 6`, disjoint pairs `M_j = {2j, 2j+1}`) gives
+     [`degree15_regular`](../../LinialCounterexamples/CliqueFamily.lean#L387) along [`SimpleGraph.LooplessMultigraph.cubicWiring`](../../LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean#L153) for even `L ≥ 2`.
    - **Covering family** ([`LinialCounterexamples.CoveringFamily`](../../LinialCounterexamples/CoveringFamily.lean)): for `p ∈ {2, 3}`, `k ≥ 4`,
      `δ = 4k - p - 4`, taking `H = matchingGraph k` (disjoint union of `k` edges on `2k` vertices)
      and `M` formed from a balanced complement-free family `σ : Fin s → Finset (Fin k)` ([`IsBalanced`](../../LinialCounterexamples/CoveringFamily.lean#L20),
-     [`IsComplementFree`](../../LinialCounterexamples/CoveringFamily.lean#L25)) yields [`coveringFamily_regular`](../../LinialCounterexamples/CoveringFamily.lean#L309) with `b = 5` and `m = δ + 2k`. Explicit
-     multisets [`sigma10`](../../LinialCounterexamples/CoveringFamily.lean#L322), [`sigma13`](../../LinialCounterexamples/CoveringFamily.lean#L334), [`sigma14`](../../LinialCounterexamples/CoveringFamily.lean#L345), and [`sigma17`](../../LinialCounterexamples/CoveringFamily.lean#L358) prove [`degree10_regular`](../../LinialCounterexamples/CoveringFamily.lean#L383),
-     [`degree13_regular`](../../LinialCounterexamples/CoveringFamily.lean#L392), [`degree14_regular`](../../LinialCounterexamples/CoveringFamily.lean#L401), and [`degree17_regular`](../../LinialCounterexamples/CoveringFamily.lean#L410).
+     [`IsComplementFree`](../../LinialCounterexamples/CoveringFamily.lean#L25)) yields [`coveringFamily_regular`](../../LinialCounterexamples/CoveringFamily.lean#L118) with `b = 5` and `m = δ + 2k`. Explicit
+     multisets [`sigma10`](../../LinialCounterexamples/CoveringFamily.lean#L204), [`sigma13`](../../LinialCounterexamples/CoveringFamily.lean#L216), [`sigma14`](../../LinialCounterexamples/CoveringFamily.lean#L227), and [`sigma17`](../../LinialCounterexamples/CoveringFamily.lean#L240) prove [`degree10_regular`](../../LinialCounterexamples/CoveringFamily.lean#L265),
+     [`degree13_regular`](../../LinialCounterexamples/CoveringFamily.lean#L274), [`degree14_regular`](../../LinialCounterexamples/CoveringFamily.lean#L283), and [`degree17_regular`](../../LinialCounterexamples/CoveringFamily.lean#L292).
    - **Single-root attachment gadgets** ([`LinialCounterexamples.Gadget.Attachment`](../../LinialCounterexamples/Gadget/Attachment.lean),
      [`LinialCounterexamples.Gadget.Degree9`](../../LinialCounterexamples/Gadget/Degree9.lean), [`LinialCounterexamples.Gadget.Degree11`](../../LinialCounterexamples/Gadget/Degree11.lean)):
-     [`lemma5_attachment`](../../LinialCounterexamples/Gadget/Attachment.lean#L420) computes `γ_c(G_T) = (γ_c(W; a) + 3) * L - 2` whenever `(W, a)` has
+     [`lemma5_attachment`](../../LinialCounterexamples/Gadget/Attachment.lean#L282) computes `γ_c(G_T) = (γ_c(W; a) + 3) * L - 2` whenever `(W, a)` has
      `deg_W(a) = p` and nonroot degrees `≥ δ`. For `δ = 9`, [`gadget9`](../../LinialCounterexamples/Gadget/Degree9.lean#L47) (`14` vertices, `deg a = 3`,
-     9-regular elsewhere) is verified via [`lemma6_gadgetnine`](../../LinialCounterexamples/Gadget/Degree9.lean#L138) (`γ_c(W_9; a) = 4`), yielding
-     [`degree9_regular`](../../LinialCounterexamples/Gadget/Degree9.lean#L293) (`b = 7, m = 23`). For `δ = 11`, [`gadget11`](../../LinialCounterexamples/Gadget/Degree11.lean#L69) (`20` vertices indexed over
+     9-regular elsewhere) is verified via [`lemma6_gadgetnine`](../../LinialCounterexamples/Gadget/Degree9.lean#L85) (`γ_c(W_9; a) = 4`), yielding
+     [`degree9_regular`](../../LinialCounterexamples/Gadget/Degree9.lean#L181) (`b = 7, m = 23`). For `δ = 11`, [`gadget11`](../../LinialCounterexamples/Gadget/Degree11.lean#L80) (`20` vertices indexed over
      `{{0, 1, 2, 3}, {0}, {1}, {2}, {3}, {1, 2}}` in `Fin 4`, `deg a = 2`, nonroot degrees `≥ 11`) is
-     verified via [`lemma7_gadget`](../../LinialCounterexamples/Gadget/Degree11.lean#L693) (`γ_c(W_11; a) = 5`), yielding [`degree11_minDegree`](../../LinialCounterexamples/Gadget/Degree11.lean#L858) (`b = 8, m = 31`).
+     verified via [`lemma7_gadget`](../../LinialCounterexamples/Gadget/Degree11.lean#L391) (`γ_c(W_11; a) = 5`), yielding [`degree11_minDegree`](../../LinialCounterexamples/Gadget/Degree11.lean#L498) (`b = 8, m = 31`).
 5. **Assembly** ([`LinialCounterexamples.Main`](../../LinialCounterexamples/Main.lean)):
    Combines all regimes into [`LinialCounterexamples.theorem1_part1`](../../LinialCounterexamples/Main.lean#L23),
    [`LinialCounterexamples.theorem1_part2`](../../LinialCounterexamples/Main.lean#L39), [`LinialCounterexamples.theorem1_part3`](../../LinialCounterexamples/Main.lean#L59),
-   [`LinialCounterexamples.theorem1`](../../LinialCounterexamples/Main.lean#L72), and [`LinialCounterexamples.linial_conjecture_fails`](../../LinialCounterexamples/Main.lean#L109), alongside
-   [`delta9_example`](../../LinialCounterexamples/Main.lean#L119), [`table2_bounds`](../../LinialCounterexamples/Main.lean#L131), and [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L149).
+   [`LinialCounterexamples.theorem1`](../../LinialCounterexamples/Main.lean#L72), and [`LinialCounterexamples.linial_conjecture_fails`](../../LinialCounterexamples/Main.lean#L102), alongside
+   [`delta9_example`](../../LinialCounterexamples/Main.lean#L112), [`table2_bounds`](../../LinialCounterexamples/Main.lean#L124), and [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L142).
 
 ## 3. Prior work and literature
 
@@ -215,7 +215,7 @@ Search conducted on `2026-12-22` across arXiv, web search, and GitHub.
 - Combined with the proved affirmative cases `δ ∈ {3, 4, 5}`, the smallest failure degree `δ*`
   satisfies `6 ≤ δ* ≤ 9`. Whether Linial's conjecture holds or fails at `δ ∈ {6, 7, 8}`, and
   whether `11`-regular counterexamples exist, remains open (for `δ ∈ {6, 7, 8}`,
-  [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L149) reduces finding counterexamples via `p = 2` attachment to constructing a
+  [`remark6_small_degrees`](../../LinialCounterexamples/Main.lean#L142) reduces finding counterexamples via `p = 2` attachment to constructing a
   single rooted gadget `(W, a)` with `γ_c(W; a) > (3w - 3) / (δ + 1)`).
 
 ### Related formalizations
