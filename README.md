@@ -27,19 +27,19 @@ in T3 Code).
 All constructions, structural lemmas, and the `14` Palomar statements of record in
 [`palomar/LinialCounterexamples/Challenge.lean`](palomar/LinialCounterexamples/Challenge.lean) are verified completely in Lean 4 and Mathlib
 `v4.37.0` with no `sorry`s outside the Challenge, no custom axioms, and no conditional hypotheses.
-In Section 6, [`table2_bounds`](LinialCounterexamples/Main.lean#L131) checks the exact upper-bound vs. Linial-target inequalities for
+In Section 6, [`table2_bounds`](LinialCounterexamples/Main.lean#L124) checks the exact upper-bound vs. Linial-target inequalities for
 `9 ≤ δ ≤ 18`; Jahanbekam's numerical lower-bound column in Table 2 is outside project scope.
 
 ## Status
 
 | Section | Coverage | Status |
 | --- | --- | --- |
-| §1 Introduction & Theorem 1 | [`LinialCounterexamples.Introduction`](LinialCounterexamples/Introduction.lean), [`LinialCounterexamples.Main`](LinialCounterexamples/Main.lean) | Proved ([`LinialCounterexamplesChallenge.linial_conjecture_fails`](palomar/LinialCounterexamples/Challenge.lean#L201), [`LinialCounterexamplesChallenge.theorem1`](palomar/LinialCounterexamples/Challenge.lean#L155), [`delta9_example`](LinialCounterexamples/Main.lean#L119), duality) |
-| §2 Structural lemmas | [`LinialCounterexamples.Structural.RootedDomination`](LinialCounterexamples/Structural/RootedDomination.lean), [`LinialCounterexamples.Structural.Wiring`](LinialCounterexamples/Structural/Wiring.lean), [`LinialCounterexamples.Basic.Combinatorics.SimpleGraph.AlmostRegular`](LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean), [`LinialCounterexamples.Basic.Combinatorics.SimpleGraph.Multigraph`](LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean), [`LinialCounterexamples.Structural.MissedSet`](LinialCounterexamples/Structural/MissedSet.lean) | Proved ([`lemma2_wiring`](LinialCounterexamples/Structural/Wiring.lean#L576) for `p ≥ 1`, [`SimpleGraph.exists_degree_eq_of_sub_le_one`](LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean#L311), `prop4_missed_*` for `1 ≤ p < δ`) |
+| §1 Introduction & Theorem 1 | [`LinialCounterexamples.Introduction`](LinialCounterexamples/Introduction.lean), [`LinialCounterexamples.Main`](LinialCounterexamples/Main.lean) | Proved ([`LinialCounterexamplesChallenge.linial_conjecture_fails`](palomar/LinialCounterexamples/Challenge.lean#L201), [`LinialCounterexamplesChallenge.theorem1`](palomar/LinialCounterexamples/Challenge.lean#L155), [`delta9_example`](LinialCounterexamples/Main.lean#L112), duality) |
+| §2 Structural lemmas | [`LinialCounterexamples.Structural.RootedDomination`](LinialCounterexamples/Structural/RootedDomination.lean), [`LinialCounterexamples.Structural.Wiring`](LinialCounterexamples/Structural/Wiring.lean), [`LinialCounterexamples.Basic.Combinatorics.SimpleGraph.AlmostRegular`](LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean), [`LinialCounterexamples.Basic.Combinatorics.SimpleGraph.Multigraph`](LinialCounterexamples/Basic/Combinatorics/SimpleGraph/Multigraph.lean), [`LinialCounterexamples.Structural.MissedSet`](LinialCounterexamples/Structural/MissedSet.lean) | Proved ([`lemma2_wiring`](LinialCounterexamples/Structural/Wiring.lean#L432) for `p ≥ 1`, [`SimpleGraph.exists_degree_eq_of_sub_le_one`](LinialCounterexamples/Basic/Combinatorics/SimpleGraph/AlmostRegular.lean#L213), `prop4_missed_*` for `1 ≤ p < δ`) |
 | §3 Clique-block family | [`LinialCounterexamples.CliqueFamily`](LinialCounterexamples/CliqueFamily.lean) | Proved (`δ ∈ {12, 16}` or `18 ≤ δ`, plus `δ = 15`) |
 | §4 Covering family | [`LinialCounterexamples.CoveringFamily`](LinialCounterexamples/CoveringFamily.lean) | Proved (`δ ∈ {10, 13, 14, 17}`) |
-| §5 Attachment gadgets | [`LinialCounterexamples.Gadget.Attachment`](LinialCounterexamples/Gadget/Attachment.lean), [`LinialCounterexamples.Gadget.Degree9`](LinialCounterexamples/Gadget/Degree9.lean), [`LinialCounterexamples.Gadget.Degree11`](LinialCounterexamples/Gadget/Degree11.lean) | Proved ([`lemma5_attachment`](LinialCounterexamples/Gadget/Attachment.lean#L420) for `1 ≤ p < δ`, `δ ≥ 2`; `δ = 9, 11` gadgets) |
-| §6 Concluding remarks | [`LinialCounterexamples.Main`](LinialCounterexamples/Main.lean) | Proved for [`table2_bounds`](LinialCounterexamples/Main.lean#L131) (`9 ≤ δ ≤ 18` upper bounds) and [`remark6_small_degrees`](LinialCounterexamples/Main.lean#L149) (Remark 8, `δ ≥ 3`); Jahanbekam Table 2 column outside scope |
+| §5 Attachment gadgets | [`LinialCounterexamples.Gadget.Attachment`](LinialCounterexamples/Gadget/Attachment.lean), [`LinialCounterexamples.Gadget.Degree9`](LinialCounterexamples/Gadget/Degree9.lean), [`LinialCounterexamples.Gadget.Degree11`](LinialCounterexamples/Gadget/Degree11.lean) | Proved ([`lemma5_attachment`](LinialCounterexamples/Gadget/Attachment.lean#L282) for `1 ≤ p < δ`, `δ ≥ 2`; `δ = 9, 11` gadgets) |
+| §6 Concluding remarks | [`LinialCounterexamples.Main`](LinialCounterexamples/Main.lean) | Proved for [`table2_bounds`](LinialCounterexamples/Main.lean#L124) (`9 ≤ δ ≤ 18` upper bounds) and [`remark6_small_degrees`](LinialCounterexamples/Main.lean#L142) (Remark 8, `δ ≥ 3`); Jahanbekam Table 2 column outside scope |
 
 ## Main results
 
@@ -53,9 +53,9 @@ In Section 6, [`table2_bounds`](LinialCounterexamples/Main.lean#L131) checks the
 | Leaf–domination duality | [`LinialCounterexamplesChallenge.maxLeaves_eq_sub_connectedDomNumber`](palomar/LinialCounterexamples/Challenge.lean#L136) | Challenge | `maxLeaves G = Fintype.card V - connectedDomNumber G` for connected `G` (`\|V\| ≥ 3`) |
 | Conjecture equivalence | [`LinialCounterexamplesChallenge.linialConjectureFor_iff_connectedDomNumber`](palomar/LinialCounterexamples/Challenge.lean#L142) | Challenge | Equivalence between `LinialConjectureFor δ` and `γ_c(G) ≤ 3/(δ+1) * n - c` (`3 ≤ δ`) |
 | Baseline checks | [`LinialCounterexamplesChallenge.connectedDomNumber_completeGraph`](palomar/LinialCounterexamples/Challenge.lean#L111), [`LinialCounterexamplesChallenge.w0_twelve`](palomar/LinialCounterexamples/Challenge.lean#L130), etc. | Challenge | `7` concrete compared theorems (`K_n`, `C_n`, `l(4,3)=3`, `w_0(12)=5`, `w_reg(19)=7`); `9` compared theorems total with the two bridges above |
-| Concrete `δ = 9` example | [`delta9_example`](LinialCounterexamples/Main.lean#L119) | Library | 9-regular graphs at `n = 23L` (even `L ≥ 2`) with `maxLeaves G = 16L + 2` and `16/23 < 7/10` |
-| Table 2 inequalities | [`table2_bounds`](LinialCounterexamples/Main.lean#L131) | Library | Exact inequalities `1 - b/m < (δ - 2)/(δ + 1)` across `9 ≤ δ ≤ 18` |
-| Small-degree Remark 8 | [`remark6_small_degrees`](LinialCounterexamples/Main.lean#L149) | Library | Attachment criterion `γ_c(W; a) > (3\|V_W\| - 3)/(δ + 1)` refuting `LinialConjectureFor δ` (`δ ≥ 3`) |
+| Concrete `δ = 9` example | [`delta9_example`](LinialCounterexamples/Main.lean#L112) | Library | 9-regular graphs at `n = 23L` (even `L ≥ 2`) with `maxLeaves G = 16L + 2` and `16/23 < 7/10` |
+| Table 2 inequalities | [`table2_bounds`](LinialCounterexamples/Main.lean#L124) | Library | Exact inequalities `1 - b/m < (δ - 2)/(δ + 1)` across `9 ≤ δ ≤ 18` |
+| Small-degree Remark 8 | [`remark6_small_degrees`](LinialCounterexamples/Main.lean#L142) | Library | Attachment criterion `γ_c(W; a) > (3\|V_W\| - 3)/(δ + 1)` refuting `LinialConjectureFor δ` (`δ ≥ 3`) |
 
 The Challenge formulates [`maxLeaves`](palomar/LinialCounterexamples/Challenge.lean#L57) via `sSup` over spanning trees `T ≤ G`, [`connectedDomNumber`](palomar/LinialCounterexamples/Challenge.lean#L67) via
 `sInf` over induced-connected dominating sets, and `linialMaxLeaf n δ` over connected
@@ -66,13 +66,13 @@ standard values and the connected-domination formulation ([`OVERVIEW.md`](docs/L
 
 Full definitions, proof structure, and all formal generalizations appear in [`OVERVIEW.md`](docs/LinialCounterexamples/OVERVIEW.md) Sections 1–2:
 
-- [`lemma2_wiring`](LinialCounterexamples/Structural/Wiring.lean#L576) holds for arbitrary finite vertex types and every portal count `1 ≤ p` rather
+- [`lemma2_wiring`](LinialCounterexamples/Structural/Wiring.lean#L432) holds for arbitrary finite vertex types and every portal count `1 ≤ p` rather
   than only `p ∈ {2, 3}`;
-- [`prop4_missed_minDegree`](LinialCounterexamples/Structural/MissedSet.lean#L278), [`prop4_missed_regular`](LinialCounterexamples/Structural/MissedSet.lean#L329), [`prop4_missed_edgeless`](LinialCounterexamples/Structural/MissedSet.lean#L409), and
-  [`prop4_missed_covering`](LinialCounterexamples/Structural/MissedSet.lean#L473) hold for all `1 ≤ p < δ` ([`prop4_missed_edgeless`](LinialCounterexamples/Structural/MissedSet.lean#L409) and
-  [`prop4_missed_covering`](LinialCounterexamples/Structural/MissedSet.lean#L473) also drop `hM_card` and `hc_upper`);
-- [`lemma5_attachment`](LinialCounterexamples/Gadget/Attachment.lean#L420) holds for all `1 ≤ p < δ` and `δ ≥ 2` without requiring `δ ≥ 4`;
-- [`remark6_small_degrees`](LinialCounterexamples/Main.lean#L149) holds for every `δ ≥ 3`, subsuming `{6, 7, 8}`.
+- [`prop4_missed_minDegree`](LinialCounterexamples/Structural/MissedSet.lean#L191), [`prop4_missed_regular`](LinialCounterexamples/Structural/MissedSet.lean#L232), [`prop4_missed_edgeless`](LinialCounterexamples/Structural/MissedSet.lean#L287), and
+  [`prop4_missed_covering`](LinialCounterexamples/Structural/MissedSet.lean#L341) hold for all `1 ≤ p < δ` ([`prop4_missed_edgeless`](LinialCounterexamples/Structural/MissedSet.lean#L287) and
+  [`prop4_missed_covering`](LinialCounterexamples/Structural/MissedSet.lean#L341) also drop `hM_card` and `hc_upper`);
+- [`lemma5_attachment`](LinialCounterexamples/Gadget/Attachment.lean#L282) holds for all `1 ≤ p < δ` and `δ ≥ 2` without requiring `δ ≥ 4`;
+- [`remark6_small_degrees`](LinialCounterexamples/Main.lean#L142) holds for every `δ ≥ 3`, subsuming `{6, 7, 8}`.
 
 ## Trust and verification
 

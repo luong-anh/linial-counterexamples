@@ -75,35 +75,28 @@ theorem theorem1 (δ : ℕ) (hδ : 9 ≤ δ) :
         ∃ G : SimpleGraph (Fin (L * m)),
           RealizesBlockParams δ b m L G ∧
           (δ ≠ 11 → G.IsRegularOfDegree δ) := by
+  have regCase {b m : ℕ} (hb : 0 < b) (hm : 0 < m) (hslope : (b : ℝ) / (m : ℝ) > 3 / ((δ : ℝ) + 1))
+      (hf : ∀ L, 2 ≤ L → (δ = 9 ∨ δ = 13 ∨ δ = 15 ∨ δ = 17 → Even L) →
+        ∃ G : SimpleGraph (Fin (L * m)), RealizesBlockParams δ b m L G ∧ G.IsRegularOfDegree δ) :
+      ∃ b m : ℕ, 0 < b ∧ 0 < m ∧ (b : ℝ) / (m : ℝ) > 3 / ((δ : ℝ) + 1) ∧
+        ∀ L : ℕ, 2 ≤ L → (δ = 9 ∨ δ = 13 ∨ δ = 15 ∨ δ = 17 → Even L) →
+          ∃ G : SimpleGraph (Fin (L * m)),
+            RealizesBlockParams δ b m L G ∧ (δ ≠ 11 → G.IsRegularOfDegree δ) :=
+    ⟨b, m, hb, hm, hslope, fun L hL he => let ⟨G, hG, hr⟩ := hf L hL he; ⟨G, hG, fun _ => hr⟩⟩
   rcases (by omega :
       δ = 9 ∨ δ = 10 ∨ δ = 11 ∨ δ = 13 ∨ δ = 14 ∨ δ = 15 ∨ δ = 17 ∨
       (δ = 12 ∨ δ = 16 ∨ 18 ≤ δ)) with
     rfl | rfl | rfl | rfl | rfl | rfl | rfl | hmain
-  · refine ⟨7, 23, by omega, by omega, by norm_num, fun L hL heven => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := theorem1_part3.1.2 L hL (heven (Or.inl rfl))
-    exact ⟨G, hG, fun _ => hreg⟩
-  · refine ⟨5, 18, by omega, by omega, by norm_num, fun L hL _ => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := theorem1_part2.1.2 L hL
-    exact ⟨G, hG, fun _ => hreg⟩
-  · refine ⟨8, 31, by omega, by omega, by norm_num, fun L hL _ => ?_⟩
-    obtain ⟨G, hG⟩ := theorem1_part3.2.2 L hL
-    exact ⟨G, hG, fun hne => False.elim (hne rfl)⟩
-  · refine ⟨5, 23, by omega, by omega, by norm_num, fun L hL heven => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := theorem1_part2.2.1.2 L hL (heven (Or.inr (Or.inl rfl)))
-    exact ⟨G, hG, fun _ => hreg⟩
-  · refine ⟨5, 24, by omega, by omega, by norm_num, fun L hL _ => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := theorem1_part2.2.2.1.2 L hL
-    exact ⟨G, hG, fun _ => hreg⟩
-  · refine ⟨4, 21, by omega, by omega, by norm_num, fun L hL heven => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := theorem1_part2.2.2.2.1.2 L hL (heven (Or.inr (Or.inr (Or.inl rfl))))
-    exact ⟨G, hG, fun _ => hreg⟩
-  · refine ⟨5, 29, by omega, by omega, by norm_num, fun L hL heven => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := theorem1_part2.2.2.2.2.2 L hL (heven (Or.inr (Or.inr (Or.inr rfl))))
-    exact ⟨G, hG, fun _ => hreg⟩
+  · exact regCase (by omega) (by omega) (by norm_num) fun L hL he => theorem1_part3.1.2 L hL (he (Or.inl rfl))
+  · exact regCase (by omega) (by omega) (by norm_num) fun L hL _ => theorem1_part2.1.2 L hL
+  · exact ⟨8, 31, by omega, by omega, by norm_num, fun L hL _ =>
+      let ⟨G, hG⟩ := theorem1_part3.2.2 L hL; ⟨G, hG, fun hne => (hne rfl).elim⟩⟩
+  · exact regCase (by omega) (by omega) (by norm_num) fun L hL he => theorem1_part2.2.1.2 L hL (he (Or.inr (Or.inl rfl)))
+  · exact regCase (by omega) (by omega) (by norm_num) fun L hL _ => theorem1_part2.2.2.1.2 L hL
+  · exact regCase (by omega) (by omega) (by norm_num) fun L hL he => theorem1_part2.2.2.2.1.2 L hL (he (Or.inr (Or.inr (Or.inl rfl))))
+  · exact regCase (by omega) (by omega) (by norm_num) fun L hL he => theorem1_part2.2.2.2.2.2 L hL (he (Or.inr (Or.inr (Or.inr rfl))))
   · obtain ⟨_, hslope, hfam⟩ := theorem1_part1 δ hmain
-    refine ⟨4, δ + wReg δ, by omega, by omega, hslope, fun L hL _ => ?_⟩
-    obtain ⟨G, hG, hreg⟩ := hfam L hL
-    exact ⟨G, hG, fun _ => hreg⟩
+    exact regCase (b := 4) (by omega) (Nat.add_pos_left (by omega) _) hslope fun L hL _ => hfam L hL
 
 /-- Refutation of Linial's conjecture for all minimum degrees `δ ≥ 9`. -/
 theorem linial_conjecture_fails (δ : ℕ) (hδ : 9 ≤ δ) : ¬ LinialConjectureFor δ := by
