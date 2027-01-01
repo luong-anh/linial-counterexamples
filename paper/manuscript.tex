@@ -34,7 +34,7 @@
 \hypersetup{pdftitle={Explicit Counterexamples to Linial's Conjecture for All Minimum Degrees at Least Nine},pdfsubject={Extremal graph theory; connected domination; spanning trees},pdfauthor={Anh Luong}}
 \title{Explicit Counterexamples to Linial's Conjecture\\ for All $\delta\geq 9$}
 \author{Anh Luong\\San Jos\'e State University\\\texttt{anh.t.luong@sjsu.edu}}
-\date{December 22, 2026}
+\date{December 22, 2026; revised December 31, 2026}
 \begin{document}
 \begin{center}
 {\LARGE Explicit Counterexamples to Linial's Conjecture\\[3pt] for All $\delta\geq9$}\par
@@ -45,12 +45,12 @@
 \vspace{3pt}
 {\small\href{mailto:anh.t.luong@sjsu.edu}{\texttt{anh.t.luong@sjsu.edu}}}\par
 \vspace{6pt}
-{\normalsize December 22, 2026}\par
+{\normalsize December 22, 2026; revised December 31, 2026}\par
 \end{center}
 \vspace{8pt}
 \begin{abstract}
-For integers $n>\delta\geq3$, let $l(n,\delta)$ be the largest integer $m$ such that every connected $n$-vertex simple graph of minimum degree at least $\delta$ has a spanning tree with at least $m$ leaves. Linial conjectured that $l(n,\delta)\geq (\delta-2)n/(\delta+1)+c_\delta$ for a constant $c_\delta$ depending only on $\delta$. The conjecture holds for $3\leq\delta\leq5$ and fails for sufficiently large $\delta$.
-We give elementary, deterministic counterexamples for every integer $\delta\geq9$. For each such $\delta$, our graphs $G$ of minimum degree $\delta$ consist of arbitrarily many blocks: $L$ blocks of $m_\delta$ vertices give $n=Lm_\delta$. Their connected domination number $\gamma_c(G)$, the minimum size of a connected vertex set adjacent to every vertex outside it, equals $b_\delta L-2$ for positive integers $b_\delta,m_\delta$ with $b_\delta/m_\delta>3/(\delta+1)$. We obtain regular counterexamples except at $\delta=11$, leaving only $\delta\in\{6,7,8\}$ potentially unresolved.
+For integers $n>\delta\geq3$, let $l(n,\delta)$ be the largest integer $m$ such that every connected $n$-vertex simple graph of minimum degree at least $\delta$ has a spanning tree with at least $m$ leaves. Linial conjectured that $l(n,\delta)\geq (\delta-2)n/(\delta+1)+c_\delta$ for a constant $c_\delta$ depending only on $\delta$. The conjecture holds for $3\leq\delta\leq5$ and was previously known to fail for sufficiently large $\delta$.
+We give elementary, deterministic counterexamples for every integer $\delta\geq9$. For each such $\delta$, our graphs $G$ of minimum degree $\delta$ consist of arbitrarily many blocks: $L$ blocks of $m_\delta$ vertices give $n=Lm_\delta$. Their connected domination number $\gamma_c(G)$, the minimum size of a connected vertex set adjacent to every vertex outside it, equals $b_\delta L-2$ for positive integers $b_\delta,m_\delta$ with $b_\delta/m_\delta>3/(\delta+1)$. We obtain regular counterexamples except at $\delta=11$. Subsequent preprints by Li report counterexamples for $\delta=6,8$, leaving $\delta=7$ as the only potentially unresolved degree.
 \end{abstract}
 \noindent\textbf{Keywords:} spanning trees with many leaves, Linial's conjecture, connected domination, minimum degree.\par
 \noindent\textbf{MSC 2020:} 05C05, 05C35, 05C69.
@@ -68,7 +68,7 @@ Equivalently, $l(n,\delta)$ is the minimum of $\Lmax(G)$ over the graphs in its 
  \qquad\text{equivalently}\qquad
  \gc(G)\leq\frac{3}{\delta+1}n-c_\delta
 \]
-for every connected $n$-vertex simple graph $G$ of minimum degree at least $\delta$. Kleitman and West \cite{kw} proved the cases $\delta=3,4$ and gave necklaces of $K_{\delta+1}-e$ blocks showing that the proposed leading coefficient cannot be increased. Griggs and Wu \cite{gw} settled $\delta=5$. For $\delta=6$, Simarova \cite{sim} obtained $l(n,6)\geq 11n/21$; for $\delta\geq7$, Jahanbekam \cite{jah} established a recursive lower bound. On the negative side, asymptotic domination bounds for random regular graphs imply failure for sufficiently large $\delta$ (see \cite{alon,aw,cwy}). To the best of our knowledge, no comparably small explicit upper bound on the first failure degree has previously been established.
+for every connected $n$-vertex simple graph $G$ of minimum degree at least $\delta$. Kleitman and West \cite{kw} proved the cases $\delta=3,4$ and gave necklaces of $K_{\delta+1}-e$ blocks showing that the proposed leading coefficient cannot be increased. Griggs and Wu \cite{gw} settled $\delta=5$. For $\delta=6$, Simarova \cite{sim} obtained $l(n,6)\geq 11n/21$; for $\delta\geq7$, Jahanbekam \cite{jah} established a recursive lower bound. On the negative side, asymptotic domination bounds for random regular graphs imply failure for sufficiently large $\delta$ (see \cite{alon,aw,cwy}). At the time of the original version of this paper (December 22, 2026), to the best of our knowledge, no comparably small explicit upper bound on the first failure degree had been established.
 
 \begin{theorem}\label{thm:main}
 For every integer $\delta\geq9$, there exist positive integers $b,m$ with $b/m>3/(\delta+1)$ and connected simple graphs $G$ of minimum degree exactly $\delta$, formed from $L$ blocks of $m$ vertices each, with $n=Lm$ and
@@ -83,7 +83,7 @@ Specifically, the following parameters are attainable:
 \end{enumerate}
 The families exist for every integer $L\geq2$, except that the families for $\delta=9,13,15,17$ require even $L$. Thus regular counterexamples are obtained for every $\delta\geq9$ except $11$. In particular, Linial's conjecture fails for all $\delta\geq9$.
 \end{theorem}
-If $\delta^*$ is the smallest degree for which the conjecture fails, Theorem~\ref{thm:main} and the known affirmative cases give $6\leq\delta^*\leq9$.
+If $\delta^*$ is the smallest degree for which the conjecture fails, Theorem~\ref{thm:main} and the known affirmative cases give $6\leq\delta^*\leq9$ from the results of the original version alone. Subsequent work is discussed below.
 Indeed, for a fixed $\delta$ and the parameters in the theorem, the conjecture would require
 \[
  c_\delta\leq 2-\left(\frac{b}{m}-\frac{3}{\delta+1}\right)n.
@@ -91,6 +91,8 @@ Indeed, for a fixed $\delta$ and the parameters in the theorem, the conjecture w
 The right-hand side tends to $-\infty$ along the constructed family, so no fixed $c_\delta$ can satisfy this inequality. For example, at $\delta=9$ we have $n=23L$ and $\Lmax(G)=16L+2$, so the limiting maximum-leaf proportion is $16/23<7/10$, as required.
 
 The idea of the proof is to repeat a small block in which connected domination is costly. The blocks are linked only through designated portal vertices. Every connected dominating set must pay both for connecting the blocks and for dominating the vertices within each block. Lemma~\ref{lem:wiring} makes this decomposition exact. We then choose missing edges to force the local cost while maintaining the required minimum degree. This gives two construction families (Sections~\ref{sec:clique} and~\ref{sec:covering}); degrees $9$ and $11$ are handled by single-root attachment gadgets in Section~\ref{sec:gadget}.
+
+\paragraph{Subsequent work (December 2026).} After the original version of this paper, Li \cite{li8} reported two counterexample families at minimum degree $8$, adapting our block and rooted-attachment methods; one is $8$-regular with $35k$ vertices and $\Lmax=23k+2$. Li \cite{li6} then reported $6$-regular graphs with $37k$ vertices and $\Lmax=21k+2$. The respective limiting leaf proportions $23/35<2/3$ and $21/37<4/7$ yield unbounded deficits from Linial's proposed bounds. Both preprints report Lean 4 verification; their proofs have not been independently checked for this revision. If these results are confirmed, then $\delta^*=6$, and $\delta=7$ is the only degree $\delta\geq3$ for which the conjecture's status remains open to our knowledge.
 
 \section{Structural lemmas}
 Throughout, all graphs are finite, undirected, and simple unless explicitly called multigraphs. For a vertex $v$ of a graph $G$, we write $N_G(v)$ for its open neighborhood and $N_G[v]=N_G[\{v\}]$ for its closed neighborhood. For a connected graph $H$ and $a\in V(H)$, write $\gc(H;a)$ for the minimum size of a connected dominating set containing $a$; we refer to $a$ as the \emph{root}.
@@ -390,12 +392,12 @@ $\delta$ & Family & $m$ & $\lim\gc(G_T)/n$ & \shortstack{Jahanbekam\\lower bound
 \end{tabular}
 \end{table}
 \begin{remark}
-For the remaining degrees $6,7,8$, consider a connected rooted gadget $(W,a)$ of order $w$ with $\deg_W(a)=2$ and all other degrees at least $\delta$. When attached to a $K_\delta$ necklace as in Section~\ref{sec:gadget}, its slope exceeds Linial's target precisely when $\gc(W;a)>(3w-3)/(\delta+1)$. The existence of $11$-regular counterexamples is also left unresolved.
+For the degree-$7$ case, which remains open to our knowledge, consider a connected rooted gadget $(W,a)$ of order $w$ with $\deg_W(a)=2$ and all other degrees at least $\delta$. When attached to a $K_\delta$ necklace as in Section~\ref{sec:gadget}, its slope exceeds Linial's target precisely when $\gc(W;a)>(3w-3)/(\delta+1)$. The existence of $11$-regular counterexamples is also left unresolved.
 \end{remark}
 
 \paragraph{Formal verification.} The Lean 4 formalization is available through the \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000107&version=1}{Palomar registry (entry PALOMAR-2026-12-24-000107, version 1)}.
 
-\paragraph{AI disclosure.} The constructions, informal proofs, and manuscript drafts were generated primarily by AI under the direction of Anh Luong in December 2026. This previously unpublished work was formalized in Lean 4 by AI agents on December 22, 2026. This research was conducted independently of the university. Independent human mathematical review and further literature verification remain pending.
+\paragraph{AI disclosure.} The constructions, informal proofs, and manuscript drafts were generated primarily by AI under the direction of Anh Luong in December 2026. The original version of this work was formalized in Lean 4 by AI agents on December 22, 2026. This research was conducted independently of the university. Independent human mathematical review and further literature verification remain pending.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{1pt}
@@ -405,6 +407,8 @@ For the remaining degrees $6,7,8$, consider a connected rooted gadget $(W,a)$ of
 \bibitem{gw} J. R. Griggs and M. Wu, Spanning trees in graphs of minimum degree 4 or 5, \emph{Discrete Math.} \textbf{104} (1992), 167--183.
 \bibitem{jah} S. Jahanbekam, Spanning trees with many leaves in graphs of minimum degree at least 7, \href{https://arxiv.org/abs/2609.30354}{arXiv:2609.30354} (2026).
 \bibitem{kw} D. J. Kleitman and D. B. West, Spanning trees with many leaves, \emph{SIAM J. Discrete Math.} \textbf{4} (1991), 99--106.
+\bibitem{li8} Y. Li, Counterexamples to Linial's spanning tree conjecture at minimum degree eight, \href{https://hexagonmath.org/2612.08427v1}{Hexagon:2612.08427v1} (December 26, 2026).
+\bibitem{li6} Y. Li, Disproving Linial's spanning tree conjecture at minimum degree six, \href{https://hexagonmath.org/2612.12036v1}{Hexagon:2612.12036v1} (December 30, 2026).
 \bibitem{sim} E. N. Simarova, A bound on the number of leaves in a spanning tree of a connected graph of minimum degree 6, \emph{Zap. Nauchn. Sem. POMI} \textbf{464} (2017), 112--131; English transl. in \emph{J. Math. Sci.} \textbf{236} (2019), no. 5, 542--553.
 \end{thebibliography}
 \end{document}
